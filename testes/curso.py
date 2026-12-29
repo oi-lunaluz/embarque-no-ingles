@@ -1,0 +1,101 @@
+"""Testa o site inteiro com um Supabase de mentira. Rodar na raiz do projeto: python3 testes/curso.py"""
+import asyncio, datetime, functools, http.server, json, os, threading, uuid
+from playwright.async_api import async_playwright
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MOCK = """self.supabase={createClient(){let ev=()=>{};const S=x=>srv(x,localStorage.t||'');self.__mudou=()=>cb();let cb=()=>{};
+const q=(t,o)=>({o,eq(c,v){o.w={...o.w,[c]:v};return q(t,o)},order(){return q(t,o)},range(a,b){return S({op:'select',t})},then(r,e){return S({op:o.op,t,d:o.d,w:o.w}).then(r,e)}});
+const ses=()=>localStorage.t?{user:{email:localStorage.t}}:null;
+return {auth:{getSession:async()=>({data:{session:ses()}}),onAuthStateChange(f){ev=f},signOut:async()=>{delete localStorage.t},updateUser:async()=>({}),
+signInWithPassword:async c=>{const r=await S({op:'login',...c});if(r.error)return r;localStorage.t=c.email;return {data:{session:ses()}}}},
+functions:{invoke:async(n,{body})=>{const r=await S({op:'conta',...body});return r.erro?{error:{context:{json:async()=>r}}}:{data:r}}},
+rpc:(f,a)=>S({op:'rpc',f,a}),removeChannel(){},channel(){const c={on(a,b,f){cb=f;return c},subscribe(){return c}};return c},
+from:t=>({select:()=>q(t,{op:'select'}),upsert:d=>q(t,{op:'upsert',d}),delete:()=>q(t,{op:'delete'}),update:d=>q(t,{op:'update',d})})}}}"""
+class Banco:
+    def __init__(s): s.p, s.it, s.conv, s.pag, s.fora = {}, {}, {}, [], False
+    def novo(s, email, nome, **k): s.p[email] = dict(id=str(uuid.uuid4()), nome=nome, cor='lilas', avatar=None, temas=[], grupo=str(uuid.uuid4()), dona=False, senha='senha boa 1', **{}) | k; return s.p[email]
+    def par(s, eu): return next((x for x in s.p.values() if x['grupo'] == eu['grupo'] and x['id'] != eu['id']), None)
+    async def __call__(s, x, t):
+        if s.fora: return {'error': {'message': 'Failed to fetch'}}
+        eu, op = s.p.get(t), x['op']; pub = lambda p: {k: p[k] for k in ('id', 'nome', 'cor', 'avatar', 'temas')}
+        if op == 'login': return {} if s.p.get(x['email'], {}).get('senha') == x['password'] else {'error': {'code': 'invalid_credentials', 'message': 'x'}}
+        if op == 'conta':
+            c = s.conv.get(x['codigo'])
+            if not c: return {'erro': 'convite'}
+            if x['email'] in s.p: return {'erro': 'existe'}
+            s.novo(x['email'], x['nome'], senha=x['senha']); c['n'] -= 1
+            if not c['n']: del s.conv[x['codigo']]
+            return {'email': x['email']}
+        if op == 'rpc':
+            f = x['f']
+            if f == 'meu_perfil': return {'data': eu and {'grupo': eu['grupo'], 'dona': eu['dona'], 'eu': pub(eu), 'par': s.par(eu) and pub(s.par(eu))}}
+            if f == 'criar_convite': c = uuid.uuid4().hex[:12].upper().replace('0', 'Z').replace('1', 'Y'); s.conv[c] = {'n': x['a']['p_maximo'], 't': x['a']['p_tipo'], 'de': t}; return {'data': c}
+            if f == 'entrar_dupla':
+                c = s.conv.pop(x['a']['p_codigo'], None)
+                if not c: return {'error': {'message': 'convite'}}
+                eu['grupo'] = s.p[c['de']]['grupo']; s.avisa(); return {'data': s.p[c['de']]['nome']}
+            if f == 'sair_dupla': eu['grupo'] = str(uuid.uuid4()); s.avisa(); return {}
+            if f == 'colegas': return {'data': [{'id': p['id'], 'nome': p['nome'], 'email': e, 'vista': None, 'eu': e == t} for e, p in s.p.items()]}
+            return {}
+        if x['t'] == 'pessoas': eu.update(x['d']); s.avisa(); return {}
+        if op == 'select': q = [eu['id'], eu['grupo'], (s.par(eu) or {}).get('id')]; return {'data': [{'dono': d, 'id': i, 'dados': v} for (d, i), v in s.it.items() if d in q]}
+        if op == 'upsert':
+            assert x['d']['dono'] in (eu['id'], eu['grupo']), x; s.it[(x['d']['dono'], x['d']['id'])] = x['d']['dados']
+        if op == 'delete': s.it.pop((x['w']['dono'], x['w']['id']), None)
+        s.avisa(); return {}
+    def avisa(s):
+        for g in s.pag: asyncio.ensure_future(g.evaluate('self.__mudou&&__mudou()'))
+falhas = 0
+def ck(nome, a, e=True):
+    global falhas; falhas += a != e; print('ok   ' if a == e else 'FALHA', nome, '' if a == e else f'{a!r} x {e!r}')
+async def main():
+    class H(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=RAIZ)); threading.Thread(target=srv.serve_forever, daemon=True).start(); U = f'http://127.0.0.1:{srv.server_port}/'
+    B = Banco()
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        async def nova(w=375, h=740):
+            c = await b.new_context(viewport={'width': w, 'height': h}, timezone_id='America/Porto_Velho', locale='pt-BR', has_touch=True); await c.expose_function('srv', B); g = await c.new_page(); g.set_default_timeout(6000)
+            g.on('pageerror', lambda e: ck('erro na página', str(e), '')); await g.clock.set_fixed_time(datetime.datetime(2027, 1, 5, 16, tzinfo=datetime.timezone.utc)); await g.route('**/vendor/supabase.js', lambda r: r.fulfill(body=MOCK, content_type='text/javascript')); await g.route('https://**', lambda r: r.abort()); B.pag.append(g); return g
+        async def foto(g, n):
+            if os.environ.get('FOTOS'): await g.evaluate("document.getElementById('aviso').hidden=true;document.querySelector('.menu').style.position='static'"); await g.screenshot(path=f"{os.environ['FOTOS']}/{n}.png", full_page=True); await g.evaluate("document.querySelector('.menu').style.position=''")
+        aviso = lambda g: g.inner_text('#aviso-texto'); aba = lambda g, t: g.click(f'#menu a[href="#{t}"]')
+        # conta nova por convite
+        g = await nova(); B.conv['ABCDEFGH2345'] = {'n': 1, 't': 'conta', 'de': None}; await g.goto(U); ck('pede para entrar', await g.inner_text('#en-titulo'), 'Entrar no curso'); await foto(g, 'c1-entrar')
+        await g.fill('#en-email', 'x@x.com'); await g.fill('#en-senha', 'errada00'); await g.click('#en-botao'); await g.wait_for_function("document.getElementById('en-erro').textContent"); ck('senha errada', await g.inner_text('#en-erro'), 'O e-mail ou a senha não conferem.')
+        await g.goto(U + '#convite-ABCDEFGH2345'); await g.wait_for_selector('#en-nome'); ck('código some do endereço', '#' in g.url, False); await foto(g, 'c2-criar')
+        await g.fill('#en-nome', 'Ana'); await g.fill('#en-email', 'Ana@x.com'); await g.fill('#en-senha', 'frase boa 1'); await g.fill('#en-repete', 'frase boa'); await g.click('#en-botao'); ck('repete diferente', await g.inner_text('#en-erro'), 'As duas senhas estão diferentes.')
+        await g.fill('#en-repete', 'frase boa 1'); await g.click('#en-botao'); await g.wait_for_selector('#hoje-titulo'); ck('entrou', await g.inner_text('#hoje-titulo'), 'Oi, Ana!'); ck('convite gasto', B.conv, {})
+        # sozinha
+        await foto(g, 's1-hoje'); ck('sem linha da dupla', await g.locator('.par').count(), 0); await g.click('[id^=rfiz-]'); ck('marcou', await aviso(g), '1 h de inglês ✓')
+        for t in ('plano', 'palavras', 'videos', 'cartas', 'ideias'): await aba(g, t); await foto(g, 's-' + t); ck(f'{t}: só ela', await g.locator(f'#tela-{t} .par').count(), 0); ck(f'{t}: cabe', await g.evaluate('document.documentElement.scrollWidth'), 375)
+        ck('sem tema LGBT', 'sáfic' in await g.evaluate("(filtroVideo='todos',abrirTela('videos'),document.getElementById('videos').innerText)"), False)
+        await aba(g, 'palavras'); await g.click('#aprender-ir'); await g.wait_for_selector('.exemplo .pl')
+        for _ in range(6): await g.click('#nova-vista')
+        await g.click('[data-acao=parar-jogo] >> nth=0'); ck('aprendeu 6', await g.inner_text('.aprender-topo b'), '6 de 12')
+        await g.click('#treino-escrever'); ck('com ajuda', await g.locator('#casas').count(), 1); await g.fill('#jogo-r', await g.evaluate('jogo.certa')); await g.press('#jogo-r', 'Enter'); ck('acertou', 'Isso' in await g.inner_text('.volta')); await g.click('[data-acao=parar-jogo]')
+        await g.click('#treino-come'); await g.wait_for_timeout(300); await foto(g, 's-come'); await g.click('[data-acao=parar-jogo]'); await g.click('#treino-caca'); await foto(g, 's-caca'); await g.click('[data-acao=parar-jogo]')
+        await g.click('#menu a[href="#cartas"]'); await g.fill('#carta', 'Hello, my name is Ana.'); await g.click('#salvar-carta'); ck('carta', await aviso(g), 'Carta guardada ✓'); await g.wait_for_timeout(1300)
+        ana = B.p['ana@x.com']; ck('salvou no dono certo', (ana['id'], 'carta-s01') in B.it and (ana['id'], 's01d2') in B.it); ck('nada no grupo', [k for k in B.it if k[0] == ana['grupo']], [])
+        await g.reload(); await g.wait_for_selector('#carta'); await g.wait_for_timeout(300); ck('recarregou', await g.input_value('#carta'), 'Hello, my name is Ana.')
+        # sem internet
+        B.fora = True; await aba(g, 'palavras'); await g.fill('#np-en', 'river'); await g.fill('#np-pt', 'rio'); await g.press('#np-pt', 'Enter'); await g.wait_for_timeout(1200); ck('avisa sem conexão', 'Sem conexão' in await g.inner_text('#estado-texto')); await g.reload(); await g.wait_for_timeout(500); ck('abre sem internet', await g.is_visible('#conteudo')); B.fora = False; await g.evaluate("dispatchEvent(new Event('online'))"); await g.wait_for_timeout(1500); ck('mandou depois', any(v.get('en') == 'river' for v in B.it.values()))
+        # dupla
+        B.novo('dona@x.com', 'Dona', dona=True, cor='verde', temas=['lgbt']); d = await nova(); await d.goto(U); await d.fill('#en-email', 'dona@x.com'); await d.fill('#en-senha', 'senha boa 1'); await d.click('#en-botao'); await d.wait_for_selector('#hoje-titulo')
+        await d.click('#abrir-ajustes'); await d.wait_for_selector('.colega'); await foto(d, 'd1-ajustes'); ck('vê colegas', await d.locator('.colega').count(), 2); ck('Ana não vê', await g.evaluate("abrirTela('ajustes'),document.getElementById('aj-colegas').hidden"))
+        await d.click('[data-acao=convidar] >> nth=0'); await d.wait_for_selector('.codigo'); ck('link do convite', '/#convite-' in await d.input_value('#f-link-convite')); await foto(d, 'd2-convite'); await d.click('[data-acao=fechar]')
+        await d.click('[data-acao=convidar-dupla]'); await d.wait_for_selector('.codigo'); link = await d.input_value('#f-link-convite'); await d.click('[data-acao=fechar]')
+        await g.goto(link); await g.wait_for_selector('#janela[open]'); await g.click('#formulario .bt-cheio'); await g.wait_for_function("document.getElementById('aviso-texto').textContent.includes('Agora')"); ck('formou dupla', await aviso(g), 'Agora você estuda com Dona ✓'); await d.wait_for_timeout(900)
+        for q, n in ((g, 'ana'), (d, 'dona')):
+            for t in ('hoje', 'plano', 'palavras', 'cartas'): await aba(q, t); await foto(q, f'dupla-{n}-{t}'); ck(f'{n} {t}: cabe', await q.evaluate('document.documentElement.scrollWidth'), 375)
+        ck('Dona vê a carta lacrada', 'Mande a sua' in await d.inner_text('#carta-dela')); await d.fill('#carta', 'Hi Ana'); await d.click('#salvar-carta'); await d.click('#abrir-envelope'); ck('abriu', 'my name is Ana' in await d.inner_text('#carta-dela'))
+        ck('cores', [await q.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--eu-texto').trim()") for q in (g, d)], ['#5E4392', '#2F6424'])
+        await d.evaluate("por('aula:semana',{dias:[['videos',60],['conversa',60],['videos',60],['carta',60],['serie',30],['folga',0],['livre',30]]})"); await g.wait_for_timeout(1500); ck('plano é dos dois', await g.evaluate("semanaNossa()[5][0]"), 'folga')
+        await g.evaluate("por('aula:nivel:par',{n:9})"); ck('não mexe na outra pessoa', await g.evaluate("nivelDe('par')"), 1)
+        ck('tema LGBT só para Dona', [await q.evaluate("videosDoCurso().length") for q in (g, d)] == [await g.evaluate('VIDEOS.filter(v=>!v.lgbt).length'), await d.evaluate('VIDEOS.length')])
+        await d.click('#abrir-ajustes'); await foto(d, 'd3-ajustes-dupla'); await d.click('[data-acao=sair-dupla]'); await d.click('#formulario .bt-cheio'); await d.wait_for_timeout(900); ck('desfez', await d.evaluate('temDupla()'), False); await d.click('[data-acao=sair]'); await d.wait_for_selector('#en-email'); ck('saiu e limpou', await d.evaluate("[localStorage.getItem('ingles:dados'),Object.keys(itens).length].join()"), ',0')
+        await g.set_viewport_size({'width': 1200, 'height': 800}); await aba(g, 'plano'); await foto(g, 'largo-plano'); await g.set_viewport_size({'width': 320, 'height': 640})
+        for t in ('hoje', 'plano', 'palavras', 'videos', 'cartas', 'ideias'): await aba(g, t); ck(f'320 {t}', await g.evaluate('document.documentElement.scrollWidth'), 320)
+        await b.close()
+    print('falhas:', falhas)
+asyncio.run(main())

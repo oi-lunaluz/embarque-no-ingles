@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Embarque no inglês</title>
+<meta name="description" content="Curso de inglês com níveis, palavras, jogos, vídeos e cartas.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#26332A">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/img/icone-192.png">
+<link rel="apple-touch-icon" href="/img/icone-180.png">
+<meta name="apple-mobile-web-app-title" content="Inglês">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/curso.css">
+</head>
+<body>
+<header class="cabeca"><div class="largura">
+  <p class="marca">Embarque no inglês</p>
+  <button class="nomes" id="abrir-ajustes" data-acao="abrir-ajustes" aria-label="Abrir os ajustes" hidden></button>
+</div></header>
+<div class="estado" id="estado" role="status" hidden><div class="largura"><i></i><span id="estado-texto"></span></div></div>
+
+<nav class="menu" id="menu" aria-label="Áreas do curso" hidden>
+  <a href="#hoje"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4"/></svg>Hoje</a>
+  <a href="#plano"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 10h8M8 14h5"/></svg>Plano</a>
+  <a href="#palavras"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 4h11a1 1 0 0 1 1 1v11M5 8h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM7.500 16.500 10 11l2.500 5.500M8.300 15h3.400"/></svg>Palavras</a>
+  <a href="#videos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16v12H4zM10.500 9.500v5l4-2.500z"/></svg>Vídeos</a>
+  <a href="#cartas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>Cartas</a>
+  <a href="#ideias"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg>Ideias</a>
+</nav>
+
+<form class="entrada" id="entrada" hidden novalidate>
+  <h1 id="en-titulo"></h1>
+  <p class="suave" id="en-texto"></p>
+  <label class="rotulo" id="en-codigo-area">Código<input class="campo num" id="en-codigo" autocomplete="off" autocapitalize="characters" maxlength="60"></label>
+  <label class="rotulo" id="en-nome-area">Seu nome<input class="campo" id="en-nome" maxlength="24" autocomplete="given-name"></label>
+  <label class="rotulo" id="en-email-area">E-mail<input class="campo" id="en-email" type="email" autocomplete="username" autocapitalize="none" maxlength="120"></label>
+  <label class="rotulo">Senha<input class="campo" id="en-senha" type="password" maxlength="72"><span class="dica" id="en-dica">Pelo menos 8 caracteres.</span></label>
+  <label class="rotulo" id="en-repete-area">Repita a senha<input class="campo" id="en-repete" type="password" autocomplete="new-password" maxlength="72"></label>
+  <p class="erro" id="en-erro" role="alert"></p>
+  <button class="bt bt-cheio" id="en-botao"></button>
+  <div class="entrada-pe"><button type="button" class="bt-texto" id="en-outro"></button><button type="button" class="bt-texto" id="en-esqueci">Esqueci a senha</button></div>
+</form>
+
+<main id="conteudo" hidden>
+<section id="tela-hoje" class="ing" hidden><div class="largura estreita">
+  <div class="topo-secao" style="margin:22px 0 12px"><h1 id="hoje-titulo"></h1></div>
+  <div class="cartao semana-horas" id="ing-semana"></div>
+  <div class="cartao" style="margin-top:14px;padding:12px">
+    <div class="semana-topo"><button class="seta" id="mini-antes" aria-label="Mês anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2 id="mini-titulo" aria-live="polite" style="font-size:1.25rem"></h2><button class="seta" id="mini-depois" aria-label="Próximo mês"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+    <div class="mini-dias" aria-hidden="true"><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span><span>dom</span></div>
+    <div class="mini" id="mini"></div>
+    <div class="legenda" id="mini-legenda"></div>
+  </div>
+  <article class="cartao" id="ing-dia" style="margin-top:14px"></article>
+  <div id="hoje-niveis"></div>
+</div></section>
+
+<section id="tela-plano" class="ing" hidden><div class="largura">
+  <div class="plano-semana"><div id="placar"></div>
+  <div><h2 class="sub">Programação</h2>
+  <div class="cartao programa"><div class="semana-topo" id="plano-tema"></div><div class="rota" id="rota" role="group" aria-label="Semanas do curso"></div><div id="plano-dias"></div><div class="programa-pe" id="plano-pe"></div></div></div></div>
+</div></section>
+
+<section id="tela-palavras" class="ing" hidden><div class="largura estreita">
+  <div id="vocab-casa">
+    <h1>Palavras</h1>
+    <div id="vocab-nivel" style="margin-top:14px"></div>
+    <h2 class="sub">1. Aprender</h2>
+    <div id="aprender"></div>
+    <h2 class="sub">2. Praticar</h2>
+    <p class="suave" id="pratica-nota" style="margin:-4px 0 10px"></p>
+    <div class="treinos" id="treinos"></div>
+    <button class="bt bt-leve" data-acao="criar-caca" id="criar-caca" style="width:100%;margin-top:10px">Criar um caça-palavras com as minhas palavras</button>
+    <h2 class="sub">3. Rever</h2>
+    <button class="porta escura" data-acao="treinar" data-id="flash" id="ir-flash" style="margin-top:0"></button>
+    <h2 class="sub">Aprendi uma palavra nova</h2>
+    <form class="cartao nova-palavra" id="nova-palavra" novalidate>
+      <label class="rotulo">Em inglês<input class="campo" id="np-en" lang="en" maxlength="80" autocomplete="off" autocapitalize="none" enterkeyhint="next"></label>
+      <label class="rotulo">Em português<input class="campo" id="np-pt" maxlength="80" autocomplete="off" autocapitalize="none"></label>
+      <label class="rotulo toda">Uma frase com ela, se quiser<input class="campo" id="np-ex" lang="en" maxlength="160" autocomplete="off"></label>
+      <p class="erro toda" id="np-erro" role="alert"></p>
+      <button class="bt bt-cheio toda">Guardar palavra</button>
+    </form>
+    <h2 class="sub">Meu caderno</h2>
+    <div id="vocab-numeros"></div>
+    <div class="filtros" id="vocab-filtros" role="group" aria-label="Quais palavras mostrar"></div>
+    <div id="vocab-lista"></div>
+  </div>
+  <div id="jogo" hidden></div>
+</div></section>
+
+<section id="tela-videos" class="ing" hidden><div class="largura estreita">
+  <h1>Para assistir</h1>
+  <p class="suave">Vlogs em inglês devagar, conversas do dia a dia e séries.</p>
+  <h2 class="sub">Sugestão de hoje</h2><div id="video-hoje"></div>
+  <h2 class="sub">Todos os vídeos</h2>
+  <div class="filtros" id="video-filtros" role="group" aria-label="Filtrar vídeos"></div>
+  <div id="videos"></div>
+  <button class="bt bt-leve" data-acao="novo-video" id="novo-video" style="margin-top:14px">Adicionar um vídeo</button>
+</div></section>
+
+<section id="tela-cartas" class="ing" hidden><div class="largura cartas-grade">
+  <div class="cartas-topo"><h1>Cartas da semana</h1><p class="suave">Uma carta por semana. No fim do curso, elas viram um livro.</p></div>
+  <div class="escrivaninha">
+    <div class="semana-topo"><button class="seta" id="carta-antes" aria-label="Carta anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2 id="carta-semana" aria-live="polite" style="font-size:1.25rem"></h2><button class="seta" id="carta-depois" aria-label="Próxima carta"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+    <form class="papel" id="carta-form" novalidate>
+      <div id="carta-pedido"></div>
+      <label class="so-leitor" for="carta">Minha carta em inglês</label>
+      <textarea id="carta" lang="en" maxlength="1800" spellcheck="true"></textarea>
+      <div class="inicios" id="carta-inicios" role="group" aria-label="Começos de frase"></div>
+      <div class="carta-pe"><span class="suave peq num" id="carta-conta"></span><button class="bt bt-cheio" id="salvar-carta"></button></div>
+    </form>
+    <div id="carta-dela"></div>
+  </div>
+  <div class="estante"><h2 class="sub">O livro</h2><div id="livro"></div></div>
+</div></section>
+
+<section id="tela-ideias" class="ing" hidden><div class="largura estreita">
+  <h1>Como estudar</h1>
+  <p class="suave">Ideias para a sua hora render, ou para a meia hora dos dias livres.</p>
+  <div class="cartao" id="sorteio" style="margin-top:16px"></div>
+  <div class="filtros" id="ideia-filtros" role="group" aria-label="Filtrar ideias" style="margin-top:20px"></div>
+  <div id="ideias"></div>
+  <button class="bt bt-leve" data-acao="nova-ideia" id="nova-ideia" style="margin-top:14px">Adicionar uma ideia</button>
+  <h2 class="sub">Lugares gratuitos para estudar</h2><div id="lugares"></div>
+</div></section>
+
+<section id="tela-ajustes" class="ing" hidden><div class="largura estreita">
+  <h1>Ajustes</h1>
+  <h2 class="sub">Meu perfil</h2>
+  <form class="cartao nova-palavra" id="aj-perfil" novalidate>
+    <label class="rotulo toda">Meu nome<input class="campo" id="aj-nome" maxlength="24" autocomplete="given-name"></label>
+    <div class="toda" id="aj-cor"></div>
+    <label class="rotulo">Minha série<input class="campo" id="aj-serie" maxlength="60" autocomplete="off" placeholder="Ex.: Friends"></label>
+    <label class="rotulo">Palavras novas por semana<input class="campo num" id="aj-meta" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+    <p class="erro toda" id="aj-erro" role="alert"></p>
+    <button class="bt bt-cheio toda">Salvar</button>
+  </form>
+  <label class="cartao liga" style="margin-top:10px"><input type="checkbox" class="marca-meta eu" id="aj-lgbt"><span><b>Vídeos com tema LGBT</b><span class="suave peq">Só muda para você.</span></span></label>
+  <h2 class="sub">Minha dupla</h2>
+  <div class="cartao" id="aj-parceria"></div>
+  <div id="aj-dupla" hidden>
+    <label class="cartao liga" style="margin-top:10px"><input type="checkbox" class="marca-meta eu" id="aj-lacre"><span><b>Cartas lacradas</b><span class="suave peq">Cada pessoa só abre a carta da outra depois de mandar a sua.</span></span></label>
+    <label class="cartao liga" style="margin-top:10px"><input type="checkbox" class="marca-meta eu" id="aj-casal"><span><b>Somos um casal</b><span class="suave peq">Os temas das cartas ficam mais românticos.</span></span></label>
+  </div>
+  <h2 class="sub">A semana de estudo</h2>
+  <p class="suave">O que estudar em cada dia e por quanto tempo. Em dupla, vale para as duas pessoas.</p>
+  <div class="cartao" id="aj-semana" style="margin-top:12px"></div>
+  <div class="acoes" style="margin:8px 0 0 -10px"><button class="bt-texto" data-acao="inicio-curso">Mudar o dia de começar</button><button class="bt-texto" data-acao="semana-padrao">Voltar à semana original</button></div>
+  <div id="aj-colegas" hidden><h2 class="sub">Colegas</h2><p class="suave">Você vê quem tem conta, mas não o progresso, as palavras nem as cartas de cada pessoa.</p><div class="checks" style="margin:12px 0"><button class="bt bt-cheio" data-acao="convidar" data-id="1">Convidar uma pessoa</button><button class="bt bt-leve" data-acao="convidar" data-id="30">Convite para uma turma</button></div><div class="cartao" id="aj-lista"></div></div>
+  <h2 class="sub">Minha conta</h2>
+  <div class="cartao"><p id="aj-email" class="suave" style="overflow-wrap:anywhere"></p><div class="acoes" style="margin-bottom:-6px"><button class="bt-texto" data-acao="trocar-senha">Trocar a senha</button><button class="bt-texto" data-acao="sair">Sair desta conta</button><button class="bt-texto" data-acao="creditos-fotos" id="creditos-fotos">Créditos das fotos</button></div></div>
+</div></section>
+</main>
+
+<div class="balao" id="balao" role="dialog" aria-label="Significado da palavra" hidden></div>
+<dialog id="janela" aria-labelledby="janela-titulo"><form id="formulario" novalidate></form></dialog>
+<div class="aviso" id="aviso" role="status" hidden><span id="aviso-texto"></span><button id="aviso-acao" hidden></button></div>
+
+<script src="/vendor/supabase.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/base.js"></script>
+<script src="/js/conteudo/curso.js"></script>
+<script src="/js/conteudo/ideias.js"></script>
+<script src="/js/conteudo/trilha.js"></script>
+<script src="/js/conteudo/fotos.js"></script>
+<script src="/js/conteudo/videos.js"></script>
+<script src="/js/conteudo/dicionario.js"></script>
+<script src="/js/telas/niveis.js"></script>
+<script src="/js/telas/semana.js"></script>
+<script src="/js/telas/hoje.js"></script>
+<script src="/js/telas/plano.js"></script>
+<script src="/js/telas/videos.js"></script>
+<script src="/js/telas/palavras.js"></script>
+<script src="/js/jogos/caca.js"></script>
+<script src="/js/jogos/come.js"></script>
+<script src="/js/jogos/escrita.js"></script>
+<script src="/js/jogos/exercicios.js"></script>
+<script src="/js/telas/cartas.js"></script>
+<script src="/js/telas/ideias.js"></script>
+<script src="/js/telas/ajustes.js"></script>
+<script src="/js/telas/frases.js"></script>
+<script src="/js/nuvem.js"></script>
+<script src="/js/conta.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
