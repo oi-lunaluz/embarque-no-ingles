@@ -295,18 +295,20 @@ html:has(#tela-palavras:not([hidden]) #jogo:not([hidden])) #menu{display:none!im
 
 /* ---------- bichinhos e personagens ---------- */
 .bicho{display:inline-block;flex:none;width:var(--t);height:var(--t);background:url(/img/bichos.png) calc(var(--b)*-1*var(--t)) 0/calc(var(--t)*8) var(--t) no-repeat;image-rendering:pixelated}
-.pers{display:block;height:auto;overflow:visible}.pers text{font-family:var(--texto)}
+.pers{display:inline-grid;justify-items:center;gap:9px}.pers .cara{width:64px;height:60px;image-rendering:pixelated}
+.fala-balao{position:relative;min-width:40px;padding:4px 10px;border-radius:12px;background:#fff;color:var(--tinta);box-shadow:0 0 0 2px var(--tinta);font-size:1.125rem;line-height:1.3;text-align:center;white-space:nowrap}
+.fala-balao::after{content:"";position:absolute;left:50%;bottom:-6px;width:9px;height:9px;margin-left:-5px;background:#fff;border:solid var(--tinta);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .trilho{position:relative;margin-top:40px;padding-right:18px}.trilho .barra{height:8px;background:#E6ECE2;margin:0}
 .anda{position:absolute;bottom:4px;left:max(24px,var(--ate));transform:translateX(-22px)}
 .andando{animation:andar .7s cubic-bezier(.3,.8,.4,1)}.andando .bicho{animation:pulinho .23s 3}
 @keyframes andar{from{left:max(24px,var(--de))}}
 #aj-titulo{display:flex;align-items:center;gap:12px}#aj-titulo .rosto{width:52px;height:auto}@keyframes pulinho{50%{transform:translateY(-5px)}}
-.volta.com-cena{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:12px;align-items:end}
-.cena .pers{width:72px}.cena{align-self:end;margin-bottom:-14px}
+.volta.com-cena{display:grid;grid-template-columns:minmax(0,1fr) 80px;gap:12px;align-items:end}
+.cena{align-self:end;justify-self:center}
 .cena.certo .pers,.turma.certo .pers{animation:festa .42s ease-in-out 3 alternate}.turma.certo .pers:nth-child(2){animation-delay:.12s}.turma.certo .pers:nth-child(3){animation-delay:.24s}
 .cena.errado .pers{transform-origin:50% 100%;animation:mostra .5s ease-out,balanca 1.6s .5s ease-in-out 2}
-@keyframes festa{to{transform:translateY(-12px)}}@keyframes mostra{from{transform:translateY(40px);opacity:0}}@keyframes balanca{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
-.turma{display:flex;justify-content:center;align-items:end;gap:14px;padding-top:12px}.turma .pers{width:78px}
+@keyframes festa{to{transform:translateY(-10px)}}@keyframes mostra{from{transform:translateY(40px);opacity:0}}@keyframes balanca{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.turma{display:flex;justify-content:center;align-items:end;gap:14px;padding-top:12px}
 .premio{display:flex;gap:14px;align-items:center;text-align:left;background:#FFF4CF;border-radius:18px;padding:14px 16px;width:100%}.premio>div{display:grid;gap:8px;justify-items:start}
 .porta .bicho{margin-right:2px}#minijogo .porta{margin-top:14px;justify-content:flex-start;gap:14px;background:#FFF4CF}
 .figura{width:100%;max-width:220px;height:140px;margin:14px auto 4px;border-radius:20px;display:grid;place-items:center;font-family:var(--titulo);font-size:4.5rem;line-height:1;background:var(--eu-fundo);color:var(--eu-texto);box-shadow:inset 0 0 0 1px rgba(38,51,42,.12)}
