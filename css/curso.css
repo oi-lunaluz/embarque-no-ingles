@@ -292,3 +292,48 @@ html:has(#tela-palavras:not([hidden]) #jogo:not([hidden])) #menu{display:none!im
 .certa-grande{margin-top:14px;font-size:1.75rem;font-family:var(--titulo);overflow-wrap:anywhere}
 .proxima{margin-top:8px}
 .proxima b{white-space:pre-wrap}
+
+/* ---------- bichinhos e personagens ---------- */
+.bicho{display:inline-block;flex:none;width:var(--t);height:var(--t);background:url(/img/bichos.png) calc(var(--b)*-1*var(--t)) 0/calc(var(--t)*8) var(--t) no-repeat;image-rendering:pixelated}
+.pers{display:block;height:auto;overflow:visible}.pers text{font-family:var(--texto)}
+.trilho{position:relative;margin-top:40px;padding-right:18px}.trilho .barra{height:8px;background:#E6ECE2;margin:0}
+.anda{position:absolute;bottom:4px;left:max(24px,var(--ate));transform:translateX(-22px)}
+.andando{animation:andar .7s cubic-bezier(.3,.8,.4,1)}.andando .bicho{animation:pulinho .23s 3}
+@keyframes andar{from{left:max(24px,var(--de))}}
+#aj-titulo{display:flex;align-items:center;gap:12px}#aj-titulo .rosto{width:52px;height:auto}@keyframes pulinho{50%{transform:translateY(-5px)}}
+.volta.com-cena{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:12px;align-items:end}
+.cena .pers{width:72px}.cena{align-self:end;margin-bottom:-14px}
+.cena.certo .pers,.turma.certo .pers{animation:festa .42s ease-in-out 3 alternate}.turma.certo .pers:nth-child(2){animation-delay:.12s}.turma.certo .pers:nth-child(3){animation-delay:.24s}
+.cena.errado .pers{transform-origin:50% 100%;animation:mostra .5s ease-out,balanca 1.6s .5s ease-in-out 2}
+@keyframes festa{to{transform:translateY(-12px)}}@keyframes mostra{from{transform:translateY(40px);opacity:0}}@keyframes balanca{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.turma{display:flex;justify-content:center;align-items:end;gap:14px;padding-top:12px}.turma .pers{width:78px}
+.premio{display:flex;gap:14px;align-items:center;text-align:left;background:#FFF4CF;border-radius:18px;padding:14px 16px;width:100%}.premio>div{display:grid;gap:8px;justify-items:start}
+.porta .bicho{margin-right:2px}#minijogo .porta{margin-top:14px;justify-content:flex-start;gap:14px;background:#FFF4CF}
+.figura{width:100%;max-width:220px;height:140px;margin:14px auto 4px;border-radius:20px;display:grid;place-items:center;font-family:var(--titulo);font-size:4.5rem;line-height:1;background:var(--eu-fundo);color:var(--eu-texto);box-shadow:inset 0 0 0 1px rgba(38,51,42,.12)}
+/* ---------- falar ---------- */
+.fala-pedido{margin-top:16px}.fala{margin-top:8px;padding:20px 16px;display:grid;justify-items:center;gap:8px;text-align:center}
+.fala .pergunta{margin:4px 0;overflow-wrap:anywhere}.fala .pergunta.longa{font-size:1.625rem;line-height:1.3}
+.mic{width:92px;height:92px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;margin:10px 0 2px}
+.ouvindo{background:#B23A54;animation:pulsa 1.1s ease-out infinite}@keyframes pulsa{from{box-shadow:0 0 0 0 rgba(178,58,84,.45)}to{box-shadow:0 0 0 26px rgba(178,58,84,0)}}
+.fala-palavras{font-size:1.125rem;margin-top:4px}.foi{color:var(--verde-texto);font-weight:600}.nao-foi{color:#8F2740;font-weight:600;text-decoration:underline wavy #C65A72 1.5px;text-underline-offset:4px}
+.compara{margin-top:12px}.gravando{background:#B23A54;color:#fff}
+.falas-resumo{margin-top:10px;display:grid;gap:10px;justify-items:start}.falas-resumo .barra{width:100%;margin:0}.falas-resumo .barra i{background:var(--eu)}
+.falas-fracas{display:flex;flex-wrap:wrap;gap:8px}.falas-fracas button{min-height:44px;padding:6px 12px;border-radius:12px;background:#FBEDEE;color:#7E2438;font-weight:600;text-align:left}
+/* ---------- medalhas ---------- */
+.bronze{--m1:#C98A5B;--m2:#EBC3A0;--m3:#8A5532}.prata{--m1:#AEB8C2;--m2:#E6ECF1;--m3:#6F7B87}.ouro{--m1:#EDB93A;--m2:#FFE9A3;--m3:#A97A14}
+.medalha{--fita1:var(--lilas);--fita2:var(--verde);position:relative;display:inline-block;width:76px;height:91px;flex:none}.medalha>svg{width:100%;height:100%;display:block}
+.medalha .bicho{position:absolute;left:20px;top:35px}.medalha>b.num{position:absolute;right:-2px;bottom:-2px;min-width:28px;height:28px;padding:0 6px;border-radius:14px;background:var(--tinta);color:#fff;display:grid;place-items:center;font-size:.875rem;font-weight:700}
+.medalha.falta{--m1:#DDE3D9;--m2:#EFF2EC;--m3:#C6CEC1;--fita1:#DDE3D9;--fita2:#E7EBE3}.medalha.falta .bicho{filter:brightness(0);opacity:.16}.medalha.falta>b.num{background:#8A968C}
+.topo-medalhas{display:flex;justify-content:space-between;align-items:baseline;gap:12px;scroll-margin-top:16px}
+.medalhas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+.medalhas li{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:14px 10px;display:grid;justify-items:center;align-content:start;gap:4px;text-align:center;line-height:1.3}.medalhas li>b{margin-top:4px}.medalhas li>span:not(.medalha){font-size:.875rem;color:var(--suave)}
+.medalhas .barra{width:100%;margin:4px 0 0}.medalhas .barra i{background:var(--eu)}
+.sub-medalha{margin:20px 0 10px}#medalhas-par{margin-top:12px}
+.medalhas-fila{display:flex;flex-wrap:wrap;gap:6px;zoom:.62;margin-top:10px}.hoje-medalhas{width:100%;text-align:left;margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}.hoje-medalhas .medalhas-fila{flex-wrap:nowrap;margin:0}.hoje-medalhas .suave{font-size:1.5rem;line-height:1.3}
+.medalhas-novas{display:grid;gap:10px;justify-items:center;width:100%}.medalhas-novas .medalha{animation:ganha .7s cubic-bezier(.2,1.4,.4,1) backwards}.medalhas-novas li:nth-child(2) .medalha{animation-delay:.15s}.medalhas-novas li:nth-child(3) .medalha{animation-delay:.3s}@keyframes ganha{from{transform:scale(0) rotate(-40deg)}}
+.medalhas-novas .medalhas:has(li:only-child){grid-template-columns:minmax(0,220px);justify-content:center}
+@media(min-width:640px){.medalhas{grid-template-columns:repeat(4,minmax(0,1fr))}.medalhas-novas .medalhas{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
+/* ---------- minijogo ---------- */
+#laranjas{display:block;width:100%;max-width:400px;margin:10px auto 0;aspect-ratio:4/5;border-radius:20px;touch-action:none;cursor:grab}
+.lar-placar{display:flex;justify-content:space-between;max-width:400px;margin-inline:auto}
+@media(prefers-reduced-motion:reduce){.andando,.andando .bicho,.cena .pers,.turma .pers,.ouvindo,.medalhas-novas .medalha{animation:none!important}}

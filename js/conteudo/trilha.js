@@ -1,10 +1,13 @@
 "use strict";
 /* ---------- níveis das atividades ----------
-   Cada nível mistura assuntos: 2 palavras e 1 frase de cada, e só 1 frase de apresentação para lembrar. */
-const ASSUNTOS = {fac: "Faculdade", ele: "Elétrica", pro: "Programação", via: "Viagem", dia: "Dia a dia", gir: "Gíria", apr: "Apresentação"};
-const NOMES_NIVEL = ["Fazendo as malas", "Check-in", "No portão", "Decolagem", "Acima das nuvens", "Altitude de cruzeiro", "Vista da janela", "Turbulência", "Fuso novo", "Pouso", "Primeiros passos lá fora", "Em casa no mundo"];
+   Os dois primeiros níveis misturam seis assuntos. Do terceiro em diante, cada nível tem três,
+   e um leve (js/conteudo/leves.js) vem sempre antes de um de faculdade, trabalho ou viagem. */
+const ASSUNTOS = {fac: "Faculdade", ele: "Elétrica", pro: "Programação", via: "Viagem", dia: "Dia a dia", gir: "Gíria", apr: "Apresentação",
+  num: "Números", cor: "Cores", ani: "Bichos", flo: "Flores e plantas", com: "Comida", cli: "Clima", ser: "Séries", jog: "Jogos", mus: "Música", hor: "Horas e ordem", din: "Dinheiro", mar: "Fundo do mar", nat: "Natureza", cas: "Casa", rou: "Roupas", coz: "Cozinha",
+  sen: "Sentimentos", cop: "Corpo", esp: "Esporte", fes: "Festa", fam: "Família", art: "Arte e artesanato", net: "Internet", cin: "Cinema", lug: "Pela cidade", esc: "Espaço", sel: "Bichos da mata", his: "Contos de fada"};
+const NOMES_NIVEL = ["Fazendo as malas", "Check-in", "No portão", "Embarque", "Decolagem", "Primeiras nuvens", "Acima das nuvens", "Altitude de cruzeiro", "Lanche a bordo", "Vista da janela", "Filme a bordo", "Turbulência", "Céu limpo", "Fuso novo", "Luzes da cidade", "Pouso", "Carimbo no passaporte", "Primeiros passos lá fora", "Mapa na mão", "Novas amizades", "Conversa sem medo", "Em casa no mundo"];
 const PONTOS_NIVEL = 250;
-const TRILHA = [
+const BASE = [
   `college=faculdade|major=curso da faculdade|wire=fio|switch=interruptor|code=código|bug=erro no código|boarding pass=cartão de embarque|luggage=bagagem|errand=tarefa na rua|borrow=pegar emprestado|no big deal=nada demais|hang out=passar um tempo junto
 Nice to meet you! I'm from Brazil.=Prazer em te conhecer! Eu sou do Brasil.|I want to study engineering in college.=Eu quero estudar engenharia na faculdade.|Turn off the switch before you touch the wire.=Desligue o interruptor antes de tocar no fio.|There is a bug in my code.=Tem um erro no meu código.|Here is my boarding pass.=Aqui está o meu cartão de embarque.|Can I borrow your charger?=Posso pegar o seu carregador emprestado?|Do you want to hang out tonight?=Quer fazer alguma coisa hoje à noite?`,
   `degree=diploma|assignment=trabalho da faculdade|outlet=tomada|light bulb=lâmpada|file=arquivo|run=executar|gate=portão de embarque|flight=voo|grocery store=mercado|laundry=roupa para lavar|what's up=e aí|my bad=foi mal
@@ -34,7 +37,18 @@ I feel at home here now.=Agora eu me sinto em casa aqui.|I'm defending my disser
   return {palavras: w.split("|").map((x, i) => ({en: par(x)[0], pt: par(x)[1], a: as[i]})), frases: f.split("|").map((x, i) => [...par(x), ["apr", "fac", "ele", "pro", "via", "dia", "gir"][i]])};
 });
 /* as frases do plano também ficam misturadas */
-CURSO.forEach((c, i) => c.frases = [TRILHA[i].frases[6], TRILHA[i].frases[0], TRILHA[i].frases[1 + i % 4], TRILHA[i].frases[5], ...TRILHA[i].frases.slice(1, 5).filter((_, k) => k !== i % 4)]);
+CURSO.forEach((c, i) => c.frases = [BASE[i].frases[6], BASE[i].frases[0], BASE[i].frases[1 + i % 4], BASE[i].frases[5], ...BASE[i].frases.slice(1, 5).filter((_, k) => k !== i % 4)]);
+
+/* a trilha: 1 e 2 como sempre foram; depois, um nível leve e um sério, revezando */
+const TRILHA = [BASE[0], BASE[1]];
+LEVES.forEach((bloco, k) => {
+  const palavras = [], frases = []; let a = "";
+  for (const l of bloco.split("\n")) { if (l[0] === "#") { a = l.slice(1); continue; } const [w, f] = l.split("|").map(x => x.split("=")); palavras.push({en: w[0], pt: w[1], a, ex: f[0], exPt: f[1]}); frases.push([...f, a]); }
+  TRILHA.push({palavras, frases});
+  /* dois blocos de base viram dois níveis: um de faculdade, elétrica e programação; outro de viagem, dia a dia e gíria */
+  const dupla = BASE.slice(2 + 2 * Math.floor(k / 2), 4 + 2 * Math.floor(k / 2)), do_ = k % 2 ? ["via", "dia", "gir"] : ["fac", "ele", "pro"];
+  TRILHA.push({palavras: do_.flatMap(x => dupla.flatMap(b => b.palavras.filter(w => w.a === x))), frases: dupla.flatMap(b => b.frases.filter(f => f[2] === "apr" || do_.includes(f[2])))});
+});
 
 /* cada palavra tem uma frase de exemplo: a própria ou uma das frases do nível */
 const EXEMPLOS = Object.fromEntries(`major|My major is electrical engineering.=Meu curso é engenharia elétrica.
@@ -108,5 +122,5 @@ milestone|Our first apartment was a milestone.=Nosso primeiro apartamento foi um
 nail it|You're going to nail it!=Você vai mandar muito bem!
 the best of both worlds|Working from home gives me the best of both worlds.=Trabalhar em casa me dá o melhor dos dois mundos.`.split("\n").map(l => { const [w, f] = l.split("|"); return [w, f.split("=")]; }));
 const achaNaFrase = (en, frase) => new RegExp(`(?<![A-Za-z])${en.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z])`, "i").exec(frase || "");
-for (const x of TRILHA) for (const w of x.palavras) { const f = EXEMPLOS[w.en] || x.frases.find(y => achaNaFrase(w.en, y[0])); if (f) { w.ex = f[0]; w.exPt = f[1]; } }
+for (const x of TRILHA) for (const w of x.palavras) { if (w.ex) continue; const f = EXEMPLOS[w.en] || x.frases.find(y => achaNaFrase(w.en, y[0])); if (f) { w.ex = f[0]; w.exPt = f[1]; } }
 const daTrilha = en => TRILHA.flatMap(x => x.palavras).find(w => limpo(w.en) === limpo(en));

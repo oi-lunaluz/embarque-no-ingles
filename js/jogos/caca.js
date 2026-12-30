@@ -47,7 +47,7 @@ function achouPalavra(k, casas, mostrada) {
   const j = jogo, w = j.fila[k]; j.achou[k] = casas; j.ini = null;
   if (mostrada) j.erradas.push(w); else j.certos++; anotarResposta(w, !mostrada); ouvirSePuder(w.en);
   const falta = j.fila.map((_, i) => i).filter(i => !j.achou[i]);
-  if (!falta.length) { desenharJogo(); setTimeout(() => { if (jogo === j) { j.fim = true; desenharJogo(); if (!j.erradas.length) confete(); } }, 1100); return; }
+  if (!falta.length) { desenharJogo(); setTimeout(() => { if (jogo === j) { j.fim = true; desenharJogo(); } }, 1100); return; }
   if (j.achou[j.pista]) j.pista = falta.find(i => i > j.pista) ?? falta[0]; desenharJogo();
 }
 function tentarMarca(a, b) {

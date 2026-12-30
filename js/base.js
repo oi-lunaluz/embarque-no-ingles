@@ -65,13 +65,15 @@ function avisar(texto, botao, acao) {
 }
 
 /* ---------- confete ---------- */
-function confete() {
+/* menor, para quando acerta: sai do meio da tela */
+const confetinho = () => confete(36, true);
+function confete(quantos = 150, meio = false) {
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
   $("confete")?.remove();
   const tela = document.createElement("canvas"), c = tela.getContext("2d"), w = innerWidth, h = innerHeight, k = Math.min(2, devicePixelRatio || 1);
   tela.id = "confete"; tela.setAttribute("aria-hidden", "true"); tela.width = w * k; tela.height = h * k; c.scale(k, k); document.body.append(tela);
   const cores = ["#5A9A47", "#A98BDD", "#CDE6C1", "#DDCEF6", "#F2C14E", "#FFFFFF"];
-  const papeis = Array.from({length: 150}, (_, i) => { const lado = i % 2, a = (lado ? -120 : -60) * Math.PI / 180 + (Math.random() - .5) * .9, v = h * (.75 + Math.random() * .75); return {x: lado ? w : 0, y: h * .72, vx: Math.cos(a) * v * .75, vy: Math.sin(a) * v, r: Math.random() * 6.3, vr: (Math.random() - .5) * 14, t: 6 + Math.random() * 7, cor: cores[i % cores.length]}; });
+  const papeis = Array.from({length: quantos}, (_, i) => { const lado = i % 2, a = (lado ? -120 : -60) * Math.PI / 180 + (Math.random() - .5) * .9, v = h * (meio ? .35 + Math.random() * .4 : .75 + Math.random() * .75); return {x: meio ? w / 2 : lado ? w : 0, y: h * (meio ? .6 : .72), vx: Math.cos(a) * v * .75, vy: Math.sin(a) * v, r: Math.random() * 6.3, vr: (Math.random() - .5) * 14, t: 6 + Math.random() * 7, cor: cores[i % cores.length]}; });
   let antes = performance.now(), ini = antes;
   const quadro = agora => {
     const dt = Math.min(.04, (agora - antes) / 1000), vida = (agora - ini) / 1000; antes = agora;

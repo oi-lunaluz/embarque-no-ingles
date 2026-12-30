@@ -66,13 +66,18 @@
   <div id="vocab-casa">
     <h1>Palavras</h1>
     <div id="vocab-nivel" style="margin-top:14px"></div>
+    <div id="minijogo"></div>
     <h2 class="sub">1. Aprender</h2>
     <div id="aprender"></div>
     <h2 class="sub">2. Praticar</h2>
     <p class="suave" id="pratica-nota" style="margin:-4px 0 10px"></p>
     <div class="treinos" id="treinos"></div>
     <button class="bt bt-leve" data-acao="criar-caca" id="criar-caca" style="width:100%;margin-top:10px">Criar um caça-palavras com as minhas palavras</button>
-    <h2 class="sub">3. Rever</h2>
+    <h2 class="sub">3. Falar</h2>
+    <p class="suave" id="falas-nota" style="margin:-4px 0 10px"></p>
+    <div class="treinos" id="falas"></div>
+    <div id="falas-resumo"></div>
+    <h2 class="sub">4. Rever</h2>
     <button class="porta escura" data-acao="treinar" data-id="flash" id="ir-flash" style="margin-top:0"></button>
     <h2 class="sub">Aprendi uma palavra nova</h2>
     <form class="cartao nova-palavra" id="nova-palavra" novalidate>
@@ -127,7 +132,12 @@
 </div></section>
 
 <section id="tela-ajustes" class="ing" hidden><div class="largura estreita">
-  <h1>Ajustes</h1>
+  <h1 id="aj-titulo"></h1>
+  <div class="topo-medalhas" id="sec-medalhas"><h2 class="sub">Minhas medalhas</h2><span class="suave num" id="medalhas-conta"></span></div>
+  <ul class="medalhas" id="medalhas"></ul>
+  <h3 class="sub-medalha">Níveis</h3>
+  <ul class="medalhas de-nivel" id="medalhas-nivel"></ul>
+  <div class="cartao" id="medalhas-par" hidden></div>
   <h2 class="sub">Meu perfil</h2>
   <form class="cartao nova-palavra" id="aj-perfil" novalidate>
     <label class="rotulo toda">Meu nome<input class="campo" id="aj-nome" maxlength="24" autocomplete="given-name"></label>
@@ -163,10 +173,12 @@
 <script src="/js/base.js"></script>
 <script src="/js/conteudo/curso.js"></script>
 <script src="/js/conteudo/ideias.js"></script>
+<script src="/js/conteudo/leves.js"></script>
 <script src="/js/conteudo/trilha.js"></script>
 <script src="/js/conteudo/fotos.js"></script>
 <script src="/js/conteudo/videos.js"></script>
 <script src="/js/conteudo/dicionario.js"></script>
+<script src="/js/bichos.js"></script>
 <script src="/js/telas/niveis.js"></script>
 <script src="/js/telas/semana.js"></script>
 <script src="/js/telas/hoje.js"></script>
@@ -177,6 +189,9 @@
 <script src="/js/jogos/come.js"></script>
 <script src="/js/jogos/escrita.js"></script>
 <script src="/js/jogos/exercicios.js"></script>
+<script src="/js/jogos/fala.js"></script>
+<script src="/js/jogos/laranjas.js"></script>
+<script src="/js/medalhas.js"></script>
 <script src="/js/telas/cartas.js"></script>
 <script src="/js/telas/ideias.js"></script>
 <script src="/js/telas/ajustes.js"></script>

@@ -2,7 +2,8 @@
 /* ---------- a semana ----------
    Chaves: terminadas em :eu ou :par são de uma pessoa; as outras são do grupo (dupla).
    aula:semana {dias} | aula:plano-s01d1 (dia editado) | aula:s01d1:eu {ok,p,o} | aula:dia-<data>:eu (fora do curso)
-   aula:palavra-<id>:eu | aula:carta-s01:eu | aula:abri-s01:eu | aula:livro | aula:lacre | aula:ideia-<id> | aula:meu:eu */
+   aula:palavra-<id>:eu | aula:carta-s01:eu | aula:abri-s01:eu | aula:livro | aula:lacre | aula:ideia-<id> | aula:meu:eu
+   aula:fala-<texto>:eu | aula:conta:eu | aula:medalhas:eu (js/jogos/fala.js e js/medalhas.js) */
 const ATIVIDADES = {videos: "Vídeos do curso", conversa: "Vídeo e conversa", carta: "Palavras e cartinha", serie: "Série em inglês", livre: "Escolha livre", propria: "Outra coisa", folga: "Folga"};
 const SEMANA_PADRAO = [["videos", 60], ["conversa", 60], ["videos", 60], ["carta", 60], ["serie", 30], ["livre", 30], ["livre", 30]];
 const OPCOES_LIVRE = [["serie", "Vi série"], ["vlog", "Vi um vlog"], ["estudo", "Estudei"], ["palavras", "Treinei palavras"], ["musica", "Ouvi música"], ["conversa", "Conversei em inglês"]];

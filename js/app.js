@@ -31,7 +31,7 @@ const ACOES = {
   "editar-dia": formDia, "semana-antes": () => { planoSem = Math.max(0, semVista() - 1); desenhar(); }, "semana-depois": () => { planoSem = Math.min(CURSO.length - 1, semVista() + 1); desenhar(); }, "mais-passo": () => $("f-passos-dia").insertAdjacentHTML("beforeend", linhaPasso()), "tira-passo": i => $("lp-" + i).remove(), "dia-original": k => { $("janela").close(); por(k, null); avisar("Aula original de volta ✓"); }, "inicio-curso": formInicioCurso,
   "semana-padrao": () => { const antes = itens["aula:semana"]; por("aula:semana", null); avisar("Semana original de volta ✓", "Desfazer", () => antes && por("aula:semana", antes)); },
   "ouvir": ouvir, "treinar": comecar, "parar-jogo": parar, "nao-sei": () => responder(""), "escolher": o => responder(o), "nova-vista": () => passarNova(0), "ja-sabia": () => passarNova(3), "nova-antes": () => { jogo.i--; desenharJogo(); ouvirSePuder(jogo.fila[jogo.i].en); }, "virar-ficha": () => { jogo.vira = !jogo.vira; $("ficha").classList.toggle("virada", jogo.vira); $("ficha").setAttribute("aria-label", jogo.vira ? jogo.fila[jogo.i].pt : jogo.fila[jogo.i].en); }, "ficha-sim": () => respostaFicha(true), "ficha-nao": () => respostaFicha(false),
-  "creditos-fotos": creditosFotos, ...ACOES_CACA, ...ACOES_COME,
+  "creditos-fotos": creditosFotos, ...ACOES_CACA, ...ACOES_COME, ...ACOES_FALA, "premio": comecarLaranjas, "ver-medalhas": () => { if (jogo) parar(); abrirTela("ajustes"); $("sec-medalhas").scrollIntoView({block: "start"}); },
   "copiar-palavra": x => { const [en, pt, ex, a] = x.split("|"); if (!minhaPalavra(en)) guardarPalavra({en, pt, ex, a}); avisar(`“${en}” guardada ✓`); }, "guardar-semana": () => { const l = palavrasNivel().filter(w => !minhaPalavra(w.en)); porVarios(l.map(w => [`aula:palavra-${novoId()}:${eu}`, dadosPalavra(w)])); avisar(`${l.length} palavras guardadas ✓`); },
   "aprendi": k => { guardarPalavra({...itens[k], k}, {n: 4}); avisar(`Aprendida: ${itens[k].en} ✓`); }, "esqueci": k => { guardarPalavra({...itens[k], k}, {n: 0, v: hoje()}); avisar("Voltou para os flashcards."); }, "editar-palavra": formPalavra, "apagar-palavra": k => { $("janela").close(); const antes = itens[k]; por(k, null); avisar("Palavra tirada do caderno.", "Desfazer", () => por(k, antes)); },
   "abrir-videos": () => abrirTela("videos"), "novo-video": () => formVideo(), "excluir-video": id => excluir("aula", id, "Vídeo excluído."),
@@ -55,7 +55,7 @@ async function comecarSite() {
   sessao = data.session;
   try { if (!await lerPerfil()) { sessao = null; await sb.auth.signOut({scope: "local"}); limparAparelho(); return telaEntrada("Esta conta não tem mais acesso ao curso. Peça um convite novo."); } }
   catch { conexao = "fora"; if (!perfil) return telaEntrada("Sem conexão com a internet. Conecte e entre de novo."); }
-  aoEntrar(); if (tela === "ajustes") verColegas();
+  aoEntrar(); setTimeout(() => { if (sessao && !jogo) { const n = conferirMedalhas(); if (n.length) avisar(n.length === 1 ? `Medalha nova: ${n[0].t} ✓` : `Você já tem ${n.length} medalhas novas ✓`, "Ver", () => ACOES["ver-medalhas"]()); } }, 2500); if (tela === "ajustes") verColegas();
 }
 const voltar = () => { if (sessao) { enviar(); puxar(); } };
 addEventListener("online", voltar); setInterval(() => { if (!document.hidden && sessao) puxar(); }, 60000);
