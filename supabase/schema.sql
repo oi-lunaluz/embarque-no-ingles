@@ -93,7 +93,8 @@ create or replace function public.meu_perfil() returns json
 language plpgsql security definer set search_path = '' as $$
 declare eu public.pessoas; par public.pessoas;
 begin
-  update public.pessoas set vista_em = now() where id = auth.uid() returning * into eu;
+  update public.pessoas set vista_em = now() where id = auth.uid() and (vista_em is null or vista_em < now() - interval '1 hour');
+  select * into eu from public.pessoas where id = auth.uid();
   if eu.id is null then return null; end if;
   select * into par from public.pessoas where id = public.minha_dupla();
   return json_build_object('grupo', eu.grupo, 'dona', eu.dona,
