@@ -16,7 +16,7 @@ const FAMILIAS = [
   ["come", "coelho", "Coelho comilão", () => contaDe(eu).come, [3, 15, 40], ["partida de come-letras", "partidas de come-letras"]],
   ["teima", "tartaruga", "Tartaruga teimosa", () => sabidas().filter(w => w.e >= 3).length, [3, 15, 40], ["palavra difícil vencida", "palavras difíceis vencidas"]]
 ];
-const metalDoNivel = n => METAIS[n < 10 ? 0 : n < 20 ? 1 : 2];
+const metalDoNivel = n => METAIS[n < 11 ? 0 : n < 22 ? 1 : 2];
 const MEDALHAS = [...FAMILIAS.flatMap(([id, b, t, f, metas, [um, varios]]) => metas.map((m, i) => ({id: `${id}-${i + 1}`, b, metal: METAIS[i], t, d: `${m} ${m === 1 ? um : varios}`, tem: () => f() >= m}))),
   ...NOMES_NIVEL.map((nomeN, i) => ({id: `nivel-${i + 1}`, b: BICHOS[i % 8], metal: metalDoNivel(i + 1), t: `Nível ${i + 1}`, d: nomeN, nivel: i + 1, tem: () => dadosNivel(eu).n > i + 1}))];
 const medalha = (m, tem = true) => `<span class="medalha ${m.metal}${tem ? "" : " falta"}" aria-hidden="true"><svg viewBox="0 0 60 72"><path d="M14 0h12l8 26H22z" fill="var(--fita1)"/><path d="M46 0H34l-8 26h12z" fill="var(--fita2)"/><circle cx="30" cy="44" r="27" fill="var(--m3)"/><circle cx="30" cy="43" r="26" fill="var(--m1)"/><circle cx="30" cy="43" r="20.500" fill="var(--m2)"/></svg>${bicho(m.b, 36)}${m.nivel ? `<b class="num">${m.nivel}</b>` : ""}</span>`;

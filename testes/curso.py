@@ -109,9 +109,9 @@ async def main():
         ck('níveis', await g.evaluate("[TRILHA.length===NOMES_NIVEL.length,TRILHA.every(x=>x.palavras.length===12)].join()"), 'true,true')
         ck('repetidas', await g.evaluate("TRILHA.flatMap(x=>x.palavras.map(w=>limpo(w.en))).filter((w,i,l)=>l.indexOf(w)!==i)"), [])
         ck('sem exemplo', await g.evaluate("TRILHA.flatMap(x=>x.palavras).filter(w=>!w.ex||!w.exPt).map(w=>w.en)"), [])
-        ck('exemplo sem a palavra', await g.evaluate("[...INICIO,...MAIS_DIA].map(lerBloco).flatMap(x=>x.palavras).filter(w=>!achaNaFrase(w.en,w.ex)).map(w=>w.en)"), [])
+        ck('exemplo sem a palavra', await g.evaluate("INICIO.map(lerBloco).flatMap(x=>x.palavras).filter(w=>!achaNaFrase(w.en,w.ex)).map(w=>w.en)"), [])
         ck('começo curto', await g.evaluate("TRILHA.slice(0,FACEIS).flatMap(x=>x.palavras).filter(w=>w.ex.length>40).map(w=>w.en)"), [])
-        ck('sem tradução', await g.evaluate("[...new Set([...INICIO,...MAIS_DIA].map(lerBloco).flatMap(x=>x.frases).flatMap(f=>f[0].match(RE_PALAVRA)).filter(p=>!significado(p)))]"), [])
+        ck('sem tradução', await g.evaluate("[...new Set(INICIO.map(lerBloco).flatMap(x=>x.frases).flatMap(f=>f[0].match(RE_PALAVRA)).filter(p=>!significado(p)))]"), [])
         # a carinha fala uma frase inteira, e o "não sei" tem as dele
         await g.click('#treino-escrever'); await g.click('[data-acao=nao-sei]'); ck('nem tentou', await g.evaluate("ZOEIRA.vazio.includes(document.querySelector('.cena .fala-balao').textContent)")); await foto(g, 'z1-vazio'); await g.click('#jogo-ir'); await g.evaluate("responder(jogo.certa)"); ck('obrigação', await g.evaluate("ZOEIRA.certo.includes(document.querySelector('.cena .fala-balao').textContent)")); await foto(g, 'z2-certo')
         await g.set_viewport_size({'width': 320, 'height': 640})

@@ -1,7 +1,6 @@
 "use strict";
 /* ---------- dia a dia ----------
-   INICIO: os cinco primeiros níveis, só com coisas do cotidiano e frases curtinhas.
-   MAIS_DIA: mais dois níveis de dia a dia, que entram no meio dos outros leves (js/conteudo/trilha.js).
+   INICIO: os dez primeiros níveis, só com coisas do cotidiano e frases curtinhas.
    Cada bloco: #assunto e uma palavra por linha: inglês=português|frase=tradução. O "apr" é a frase de conversa do nível. */
 const INICIO = [
 `#cas
@@ -88,9 +87,58 @@ sad=triste|Why are you sad?=Por que você está triste?
 tired=cansado|I'm so tired.=Estou tão cansada.
 hungry=com fome|I'm hungry!=Estou com fome!
 #apr
-What do you like to do?=O que você gosta de fazer?`
-];
-const MAIS_DIA = [
+What do you like to do?=O que você gosta de fazer?`,
+`#cor
+red=vermelho|My bag is red.=Minha bolsa é vermelha.
+blue=azul|I like blue.=Eu gosto de azul.
+green=verde|The door is green.=A porta é verde.
+black=preto|The cat is black.=O gato é preto.
+#num
+one=um|I have one key.=Eu tenho uma chave.
+two=dois|I have two sisters.=Eu tenho duas irmãs.
+three=três|I want three eggs.=Eu quero três ovos.
+ten=dez|It's ten o'clock.=São dez horas.
+#ani
+dog=cachorro|The dog is big.=O cachorro é grande.
+cat=gato|I have a cat.=Eu tenho um gato.
+bird=pássaro|The bird is small.=O pássaro é pequeno.
+fish=peixe|The fish is in the water.=O peixe está na água.
+#apr
+How old are you?=Quantos anos você tem?`,
+`#com
+apple=maçã|I eat an apple every day.=Eu como uma maçã todo dia.
+meat=carne|I don't eat meat.=Eu não como carne.
+salt=sal|I need salt.=Eu preciso de sal.
+sugar=açúcar|No sugar, please.=Sem açúcar, por favor.
+#cas
+chair=cadeira|This chair is old.=Esta cadeira é velha.
+wall=parede|The wall is white.=A parede é branca.
+mirror=espelho|The mirror is in the bathroom.=O espelho está no banheiro.
+soap=sabonete|Where is the soap?=Cadê o sabonete?
+#hor
+Monday=segunda-feira|I work on Monday.=Eu trabalho na segunda-feira.
+Friday=sexta-feira|Today is Friday!=Hoje é sexta-feira!
+Saturday=sábado|I sleep a lot on Saturday.=Eu durmo muito no sábado.
+Sunday=domingo|We rest on Sunday.=A gente descansa no domingo.
+#apr
+What day is today?=Que dia é hoje?`,
+`#fam
+brother=irmão|My brother is tall.=Meu irmão é alto.
+daughter=filha|She has a daughter.=Ela tem uma filha.
+baby=bebê|The baby is sleeping.=O bebê está dormindo.
+grandmother=avó|I love my grandmother.=Eu amo a minha avó.
+#rou
+jacket=jaqueta|I need a jacket.=Eu preciso de uma jaqueta.
+hat=chapéu|I like your hat.=Gostei do seu chapéu.
+socks=meias|My socks are wet.=Minhas meias estão molhadas.
+bag=bolsa|My phone is in my bag.=Meu celular está na minha bolsa.
+#dia
+work=trabalhar|I work every day.=Eu trabalho todo dia.
+study=estudar|I study at night.=Eu estudo à noite.
+cook=cozinhar|I cook on Sunday.=Eu cozinho no domingo.
+walk=andar, caminhar|I walk to school.=Eu vou a pé para a escola.
+#apr
+Do you have any brothers or sisters?=Você tem irmãos ou irmãs?`,
 `#dia
 take a shower=tomar banho|I take a shower at night.=Eu tomo banho à noite.
 brush your teeth=escovar os dentes|Brush your teeth before bed.=Escove os dentes antes de dormir.
@@ -105,7 +153,9 @@ cup=xícara, caneca|I broke my favorite cup.=Quebrei a minha caneca preferida.
 breakfast=café da manhã|I never skip breakfast.=Eu nunca pulo o café da manhã.
 lunch=almoço|What's for lunch?=O que tem para o almoço?
 dinner=jantar|Dinner is ready!=O jantar está pronto!
-dessert=sobremesa|I always want dessert.=Eu sempre quero sobremesa.`,
+dessert=sobremesa|I always want dessert.=Eu sempre quero sobremesa.
+#apr
+What time do you wake up?=Que horas você acorda?`,
 `#cas
 trash=lixo|Take out the trash, please.=Leve o lixo para fora, por favor.
 broom=vassoura|The broom is behind the door.=A vassoura está atrás da porta.
@@ -120,5 +170,7 @@ corner=esquina|The bakery is on the corner.=A padaria fica na esquina.
 headache=dor de cabeça|I have a headache.=Estou com dor de cabeça.
 cough=tosse|That cough sounds bad.=Essa tosse parece feia.
 fever=febre|He has a fever.=Ele está com febre.
-medicine=remédio|Take your medicine after lunch.=Tome o seu remédio depois do almoço.`
+medicine=remédio|Take your medicine after lunch.=Tome o seu remédio depois do almoço.
+#apr
+Can you repeat that, please?=Pode repetir, por favor?`
 ];

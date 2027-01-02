@@ -3,6 +3,9 @@
 const lerLista = t => t.trim().split("\n").map(x => [x.slice(0, x.indexOf("=")), x.slice(x.indexOf("=") + 1)]);
 const DICIO = Object.fromEntries(lerLista(`players=jogadoras, jogadores
 ana=Ana (nome)
+o'clock=em ponto, horas
+wet=molhado
+repeat=repetir
 remote=remoto
 loud=barulhento, alto
 lot=monte; a lot: muito

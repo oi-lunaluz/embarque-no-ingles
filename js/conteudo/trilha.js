@@ -1,11 +1,11 @@
 "use strict";
 /* ---------- níveis das atividades ----------
-   Os cinco primeiros são só de dia a dia (js/conteudo/diaadia.js). Depois, um leve (js/conteudo/leves.js)
+   Os dez primeiros são só de dia a dia (js/conteudo/diaadia.js). Depois, um leve (js/conteudo/leves.js)
    vem sempre antes de um de viagem, faculdade ou trabalho. */
 const ASSUNTOS = {fac: "Faculdade", ele: "Elétrica", pro: "Programação", via: "Viagem", dia: "Dia a dia", gir: "Gíria", apr: "Apresentação",
   num: "Números", cor: "Cores", ani: "Bichos", flo: "Flores e plantas", com: "Comida", cli: "Clima", ser: "Séries", jog: "Jogos", mus: "Música", hor: "Horas e ordem", din: "Dinheiro", mar: "Fundo do mar", nat: "Natureza", cas: "Casa", rou: "Roupas", coz: "Cozinha",
   sen: "Sentimentos", cop: "Corpo", esp: "Esporte", fes: "Festa", fam: "Família", art: "Arte e artesanato", net: "Internet", cin: "Cinema", lug: "Pela cidade", esc: "Espaço", sel: "Bichos da mata", his: "Contos de fada"};
-const NOMES_NIVEL = ["Fazendo as malas", "Check-in", "No portão", "Embarque", "Decolagem", "Primeiras nuvens", "Acima das nuvens", "Altitude de cruzeiro", "Lanche a bordo", "Cochilo na poltrona", "Fone no ouvido", "Vista da janela", "Filme a bordo", "Turbulência", "Céu limpo", "Fuso novo", "Luzes da cidade", "Pouso", "Esteira de malas", "Carimbo no passaporte", "Táxi para o centro", "Primeiros passos lá fora", "Mapa na mão", "Primeiro café na esquina", "Atalhos do bairro", "Novas amizades", "Conversa sem medo", "Sotaque próprio", "Em casa no mundo"];
+const NOMES_NIVEL = ["Fazendo as malas", "Check-in", "No portão", "Embarque", "Decolagem", "Primeiras nuvens", "Acima das nuvens", "Altitude de cruzeiro", "Lanche a bordo", "Cochilo na poltrona", "Fone no ouvido", "Janta no ar", "Vista da janela", "Filme a bordo", "Turbulência", "Céu limpo", "Fuso novo", "Luzes da cidade", "Pouso", "Fila da imigração", "Esteira de malas", "Carimbo no passaporte", "Táxi para o centro", "Chave do quarto", "Primeiros passos lá fora", "Mapa na mão", "Primeiro café na esquina", "Atalhos do bairro", "Novas amizades", "Conversa sem medo", "Sotaque próprio", "Em casa no mundo"];
 const PONTOS_NIVEL = 250;
 const BASE = [
   `college=faculdade|major=curso da faculdade|wire=fio|switch=interruptor|code=código|bug=erro no código|boarding pass=cartão de embarque|luggage=bagagem|errand=tarefa na rua|borrow=pegar emprestado|no big deal=nada demais|hang out=passar um tempo junto
@@ -45,10 +45,10 @@ function lerBloco(bloco) {
   for (const l of bloco.split("\n")) { if (l[0] === "#") { a = l.slice(1); continue; } const [w, f] = l.split("|").map(x => x.split("=")); if (!f) { frases.unshift([...w, a]); continue; } palavras.push({en: w[0], pt: w[1], a, ex: f[0], exPt: f[1]}); frases.push([...f, a]); }
   return {palavras, frases};
 }
-/* a trilha: cinco níveis de dia a dia; depois, um leve e um mais puxado, revezando */
+/* a trilha: dez níveis de dia a dia; depois, um leve e um mais puxado, revezando */
 const FACEIS = INICIO.length, TRILHA = INICIO.map(lerBloco);
-[MAIS_DIA[0], ...LEVES.slice(0, 3), MAIS_DIA[1], ...LEVES.slice(3)].forEach((bloco, k) => {
-  TRILHA.push(lerBloco(bloco));
+BASE.forEach((_, k) => {
+  if (LEVES[k]) TRILHA.push(lerBloco(LEVES[k]));
   /* dois blocos de base viram dois níveis: um de viagem, dia a dia e gíria; outro de faculdade, elétrica e programação */
   const dupla = BASE.slice(2 * Math.floor(k / 2), 2 + 2 * Math.floor(k / 2)), do_ = k % 2 ? ["fac", "ele", "pro"] : ["via", "dia", "gir"];
   TRILHA.push({palavras: do_.flatMap(x => dupla.flatMap(b => b.palavras.filter(w => w.a === x))), frases: dupla.flatMap(b => b.frases.filter(f => f[2] === "apr" || do_.includes(f[2])))});
