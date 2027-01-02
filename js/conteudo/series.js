@@ -11,7 +11,7 @@ const FASES = [
     ["shera", "She-Ra e as Princesas do Poder", "She-Ra and the Princesses of Power", 24, "desenho", "Netflix, se ainda estiver lá", "Adora e Felina: inimigas, ex-melhores amigas e um dos romances mais sofridos dos desenhos.", "lgbt"],
     ["kipo", "Kipo e os Animonstros", "Kipo and the Age of Wonderbeasts", 24, "desenho", "Netflix", "Fim do mundo colorido, com bichos gigantes, música boa e um dos protagonistas gay."],
     ["carol", "Carol e o Fim do Mundo", "Carol & the End of the World", 30, "desenho", "Netflix", "Desenho adulto com fala calma e devagar, sobre uma mulher que só quer uma rotina enquanto o mundo acaba."]]},
-  {t: "Já dá para rir sem legenda em português", ate: 16, dica: "Comece com legenda em português e reveja uma cena com legenda em inglês.", l: [
+  {t: "Já dá para rir junto", ate: 16, dica: "Comece com legenda em português e reveja uma cena com legenda em inglês.", l: [
     ["hotel", "Hotel Assombrado", "Haunted Hotel", 25, "desenho", "Netflix", "Fantasmas, família e piada rápida. Rever em inglês algo que você já conhece ajuda muito."],
     ["fionna", "Hora de Aventura com Fionna e Cake", "Adventure Time: Fionna and Cake", 24, "desenho", "HBO Max", "O lado adulto de Hora de Aventura: boleto, crise e romance entre garotos.", "lgbt"],
     ["desencanto", "(Des)encanto", "Disenchantment", 28, "desenho", "Netflix", "Do criador dos Simpsons: uma princesa bissexual que prefere beber a casar."],
