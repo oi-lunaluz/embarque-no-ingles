@@ -356,3 +356,12 @@ html:has(#tela-palavras:not([hidden]) #jogo:not([hidden])) #menu{display:none!im
 .series-lista .acoes,.serie-vendo .acoes{margin:2px -10px -6px}.series-lista a.bt-texto{text-decoration:none;display:inline-flex;align-items:center}
 .serie-selo{align-self:center;margin:0 6px 0 10px;background:var(--eu-fundo);color:var(--eu-texto);border-radius:99px;padding:4px 12px;font-size:.875rem;font-weight:650}
 .duas-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* ---------- cenas ---------- */
+.cenas-lista{padding:4px 14px}.cena-item{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:12px 0;border:0;border-top:1px solid var(--linha);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.cena-item:first-child{border-top:0}
+.cena-item img{width:112px;height:63px;object-fit:cover;border-radius:10px;background:var(--campo)}.cena-item span span{display:block}.cena-item span span span{display:inline}.cena-item b{font-weight:650}.cena-item .forte{color:var(--lilas-texto);font-weight:600}
+#cena-janela{padding:20px 20px calc(20px + env(safe-area-inset-bottom));width:min(560px,100%);max-height:96dvh;overflow:auto}
+#cena-video{aspect-ratio:16/9;background:#1E2A22;border-radius:14px;overflow:hidden}#cena-video iframe{width:100%;height:100%;border:0;display:block}.cena-credito{margin:6px 0 14px}.cena-credito a{color:inherit}
+#cena-corpo{display:grid;gap:12px}.cena-legenda{font-size:1.5rem;font-weight:650;line-height:1.4;text-align:center;text-wrap:balance}.cena-legenda+.suave{text-align:center;margin-top:-8px}
+.cena-legenda mark{background:#FFE071;color:#2B2410;border-radius:7px;padding:1px 7px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.cena-legenda .falta{display:inline-block;width:92px;height:1.15em;vertical-align:-.2em;background:#FFF3C4;border-bottom:3px solid #D9AE1E;border-radius:7px}
+.cena-nota{background:var(--campo);border-radius:14px;padding:12px 14px}.cena-nota b{font-weight:650}.cena-ops{display:grid;gap:8px}.cena-ops .foi{background:#DDF0D6;border-color:#4F8F45;opacity:1}.cena-ops .nao-foi{text-decoration:line-through;opacity:.6}
+.cena-fala{display:grid;justify-items:center;gap:8px;text-align:center}

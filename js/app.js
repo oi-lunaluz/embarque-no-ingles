@@ -41,7 +41,7 @@ const ACOES = {
   "guardar-video": id => { const l = VIDEOS.find(v => v.id === id).pal.filter(w => !minhaPalavra(w.en)); porVarios(l.map(w => [`aula:palavra-${novoId()}:${eu}`, dadosPalavra(w)])); avisar(l.length === 1 ? "Palavra guardada ✓" : `${l.length} palavras guardadas ✓`); },
   "abrir-envelope": s => { por(`aula:abri-s${dois(+s + 1)}:${eu}`, {ok: true}); confete(); }, "folhear": n => { pagina += +n; desenharLivro(); }, "editar-livro": formLivro, "imprimir-livro": imprimirLivro,
   "sortear-ideia": () => { const n = ideias().length; let x; do x = Math.floor(Math.random() * n); while (n > 1 && x === sorteada); sorteada = x; desenhar(); }, "nova-ideia": () => formIdeia(), "editar-ideia": formIdeia, "excluir-ideia": id => excluir("aula", id, "Ideia excluída."),
-  ...ACOES_CONTA, ...ACOES_SERIE, "abrir-mais": () => $("mais").showModal(), "fechar-mais": () => $("mais").close(), "fechar": () => $("janela").close()
+  ...ACOES_CONTA, ...ACOES_SERIE, ...ACOES_CENA, "abrir-mais": () => $("mais").showModal(), "fechar-mais": () => $("mais").close(), "fechar": () => $("janela").close()
 };
 document.addEventListener("click", e => { const b = e.target.closest("[data-acao]"); if (b) ACOES[b.dataset.acao](b.dataset.id); });
 

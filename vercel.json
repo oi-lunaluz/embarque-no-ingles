@@ -4,7 +4,7 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; img-src 'self' data: https://commons.wikimedia.org https://*.wikimedia.org; connect-src 'self' https://onxzumqenvwtrvyfeplm.supabase.co wss://onxzumqenvwtrvyfeplm.supabase.co; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; img-src 'self' data: https://commons.wikimedia.org https://*.wikimedia.org https://i.ytimg.com; frame-src https://www.youtube.com; connect-src 'self' https://onxzumqenvwtrvyfeplm.supabase.co wss://onxzumqenvwtrvyfeplm.supabase.co; frame-ancestors 'none'; base-uri 'none'; form-action 'self'" },
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }

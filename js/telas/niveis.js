@@ -3,10 +3,10 @@
 const FIM = TRILHA.length;
 const dadosNivel = p => ({n: 1, b: 0, ...itens[`aula:nivel:${p}`]});
 const nivelDe = p => Math.min(FIM, dadosNivel(p).n);
-/* 1 minuto de estudo = 1 ponto; palavra guardada 3, aprendida 10; vídeo visto 15; carta 40; atividade feita 10 */
+/* 1 minuto de estudo = 1 ponto; palavra guardada 3, aprendida 10; vídeo visto ou cena feita 15; carta 40; atividade feita 10 */
 function pontos(p) {
   let t = minutosTotais(p) + 10 * (itens[`aula:treinos:${p}`]?.n || 0);
-  for (const [k, v] of Object.entries(itens)) if (k.endsWith(":" + p)) t += k.startsWith("aula:palavra-") ? v.n >= 4 ? 10 : 3 : k.startsWith("aula:vi-") ? v.ok ? 15 : 0 : k.startsWith("aula:carta-") ? 40 : 0;
+  for (const [k, v] of Object.entries(itens)) if (k.endsWith(":" + p)) t += k.startsWith("aula:palavra-") ? v.n >= 4 ? 10 : 3 : /^aula:(vi|cena)-/.test(k) ? v.ok ? 15 : 0 : k.startsWith("aula:carta-") ? 40 : 0;
   return t;
 }
 const pontosNoNivel = p => Math.max(0, Math.min(PONTOS_NIVEL, pontos(p) - dadosNivel(p).b));
@@ -14,7 +14,7 @@ const pontosNoNivel = p => Math.max(0, Math.min(PONTOS_NIVEL, pontos(p) - dadosN
 function pontosSemana(p) {
   const seg = segundaDe(hoje()), t = itens[`aula:treinos:${p}`]; let n = t?.s === seg ? t.q * 10 : 0;
   for (let i = 0; i < 7; i++) n += minutosDia(somarDias(seg, i), p);
-  for (const [k, v] of Object.entries(itens)) if (k.endsWith(":" + p) && (v.em || "") >= seg) n += k.startsWith("aula:palavra-") ? 3 : k.startsWith("aula:vi-") ? v.ok ? 15 : 0 : k.startsWith("aula:carta-") ? 40 : 0;
+  for (const [k, v] of Object.entries(itens)) if (k.endsWith(":" + p) && (v.em || "") >= seg) n += k.startsWith("aula:palavra-") ? 3 : /^aula:(vi|cena)-/.test(k) ? v.ok ? 15 : 0 : k.startsWith("aula:carta-") ? 40 : 0;
   return n;
 }
 function desenharPlacar() {
