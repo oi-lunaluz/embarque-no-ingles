@@ -1,16 +1,16 @@
 "use strict";
 /* ---------- níveis das atividades ----------
-   Os dois primeiros níveis misturam seis assuntos. Do terceiro em diante, cada nível tem três,
-   e um leve (js/conteudo/leves.js) vem sempre antes de um de faculdade, trabalho ou viagem. */
+   Os cinco primeiros são só de dia a dia (js/conteudo/diaadia.js). Depois, um leve (js/conteudo/leves.js)
+   vem sempre antes de um de viagem, faculdade ou trabalho. */
 const ASSUNTOS = {fac: "Faculdade", ele: "Elétrica", pro: "Programação", via: "Viagem", dia: "Dia a dia", gir: "Gíria", apr: "Apresentação",
   num: "Números", cor: "Cores", ani: "Bichos", flo: "Flores e plantas", com: "Comida", cli: "Clima", ser: "Séries", jog: "Jogos", mus: "Música", hor: "Horas e ordem", din: "Dinheiro", mar: "Fundo do mar", nat: "Natureza", cas: "Casa", rou: "Roupas", coz: "Cozinha",
   sen: "Sentimentos", cop: "Corpo", esp: "Esporte", fes: "Festa", fam: "Família", art: "Arte e artesanato", net: "Internet", cin: "Cinema", lug: "Pela cidade", esc: "Espaço", sel: "Bichos da mata", his: "Contos de fada"};
-const NOMES_NIVEL = ["Fazendo as malas", "Check-in", "No portão", "Embarque", "Decolagem", "Primeiras nuvens", "Acima das nuvens", "Altitude de cruzeiro", "Lanche a bordo", "Vista da janela", "Filme a bordo", "Turbulência", "Céu limpo", "Fuso novo", "Luzes da cidade", "Pouso", "Carimbo no passaporte", "Primeiros passos lá fora", "Mapa na mão", "Novas amizades", "Conversa sem medo", "Em casa no mundo"];
+const NOMES_NIVEL = ["Fazendo as malas", "Check-in", "No portão", "Embarque", "Decolagem", "Primeiras nuvens", "Acima das nuvens", "Altitude de cruzeiro", "Lanche a bordo", "Cochilo na poltrona", "Fone no ouvido", "Vista da janela", "Filme a bordo", "Turbulência", "Céu limpo", "Fuso novo", "Luzes da cidade", "Pouso", "Esteira de malas", "Carimbo no passaporte", "Táxi para o centro", "Primeiros passos lá fora", "Mapa na mão", "Primeiro café na esquina", "Atalhos do bairro", "Novas amizades", "Conversa sem medo", "Sotaque próprio", "Em casa no mundo"];
 const PONTOS_NIVEL = 250;
 const BASE = [
   `college=faculdade|major=curso da faculdade|wire=fio|switch=interruptor|code=código|bug=erro no código|boarding pass=cartão de embarque|luggage=bagagem|errand=tarefa na rua|borrow=pegar emprestado|no big deal=nada demais|hang out=passar um tempo junto
 Nice to meet you! I'm from Brazil.=Prazer em te conhecer! Eu sou do Brasil.|I want to study engineering in college.=Eu quero estudar engenharia na faculdade.|Turn off the switch before you touch the wire.=Desligue o interruptor antes de tocar no fio.|There is a bug in my code.=Tem um erro no meu código.|Here is my boarding pass.=Aqui está o meu cartão de embarque.|Can I borrow your charger?=Posso pegar o seu carregador emprestado?|Do you want to hang out tonight?=Quer fazer alguma coisa hoje à noite?`,
-  `degree=diploma|assignment=trabalho da faculdade|outlet=tomada|light bulb=lâmpada|file=arquivo|run=executar|gate=portão de embarque|flight=voo|grocery store=mercado|laundry=roupa para lavar|what's up=e aí|my bad=foi mal
+  `degree=diploma|assignment=trabalho da faculdade|outlet=tomada|extension cord=extensão|file=arquivo|run=executar|gate=portão de embarque|flight=voo|grocery store=mercado|laundry=roupa para lavar|what's up=e aí|my bad=foi mal
 What do you do for a living?=Com o que você trabalha?|I have to finish my assignment today.=Eu tenho que terminar o meu trabalho hoje.|The light bulb is not working.=A lâmpada não está funcionando.|Save the file and run it again.=Salve o arquivo e execute de novo.|Our flight leaves from gate ten.=O nosso voo sai do portão dez.|I need to do the laundry.=Eu preciso lavar a roupa.|My bad, I forgot to call you.=Foi mal, esqueci de te ligar.`,
   `deadline=prazo|lecture=aula expositiva|plug in=ligar na tomada|battery=bateria|loop=laço de repetição|variable=variável|customs=alfândega|aisle seat=assento do corredor|appointment=horário marcado|neighbor=vizinha|chill=de boa|awesome=incrível
 How long have you been studying English?=Há quanto tempo você estuda inglês?|The deadline is on Friday.=O prazo é na sexta.|My battery is low, can I plug in my phone?=Minha bateria está fraca, posso ligar o celular na tomada?|This loop never stops.=Esse laço nunca para.|I would like an aisle seat, please.=Eu queria um assento no corredor, por favor.|I have an appointment at nine.=Eu tenho um horário marcado às nove.|That sounds awesome!=Isso parece incrível!`,
@@ -39,16 +39,22 @@ I feel at home here now.=Agora eu me sinto em casa aqui.|I'm defending my disser
 /* as frases do plano também ficam misturadas */
 CURSO.forEach((c, i) => c.frases = [BASE[i].frases[6], BASE[i].frases[0], BASE[i].frases[1 + i % 4], BASE[i].frases[5], ...BASE[i].frases.slice(1, 5).filter((_, k) => k !== i % 4)]);
 
-/* a trilha: 1 e 2 como sempre foram; depois, um nível leve e um sério, revezando */
-const TRILHA = [BASE[0], BASE[1]];
-LEVES.forEach((bloco, k) => {
+/* lê um bloco de js/conteudo/diaadia.js ou leves.js */
+function lerBloco(bloco) {
   const palavras = [], frases = []; let a = "";
-  for (const l of bloco.split("\n")) { if (l[0] === "#") { a = l.slice(1); continue; } const [w, f] = l.split("|").map(x => x.split("=")); palavras.push({en: w[0], pt: w[1], a, ex: f[0], exPt: f[1]}); frases.push([...f, a]); }
-  TRILHA.push({palavras, frases});
-  /* dois blocos de base viram dois níveis: um de faculdade, elétrica e programação; outro de viagem, dia a dia e gíria */
-  const dupla = BASE.slice(2 + 2 * Math.floor(k / 2), 4 + 2 * Math.floor(k / 2)), do_ = k % 2 ? ["via", "dia", "gir"] : ["fac", "ele", "pro"];
+  for (const l of bloco.split("\n")) { if (l[0] === "#") { a = l.slice(1); continue; } const [w, f] = l.split("|").map(x => x.split("=")); if (!f) { frases.unshift([...w, a]); continue; } palavras.push({en: w[0], pt: w[1], a, ex: f[0], exPt: f[1]}); frases.push([...f, a]); }
+  return {palavras, frases};
+}
+/* a trilha: cinco níveis de dia a dia; depois, um leve e um mais puxado, revezando */
+const FACEIS = INICIO.length, TRILHA = INICIO.map(lerBloco);
+[MAIS_DIA[0], ...LEVES.slice(0, 3), MAIS_DIA[1], ...LEVES.slice(3)].forEach((bloco, k) => {
+  TRILHA.push(lerBloco(bloco));
+  /* dois blocos de base viram dois níveis: um de viagem, dia a dia e gíria; outro de faculdade, elétrica e programação */
+  const dupla = BASE.slice(2 * Math.floor(k / 2), 2 + 2 * Math.floor(k / 2)), do_ = k % 2 ? ["fac", "ele", "pro"] : ["via", "dia", "gir"];
   TRILHA.push({palavras: do_.flatMap(x => dupla.flatMap(b => b.palavras.filter(w => w.a === x))), frases: dupla.flatMap(b => b.frases.filter(f => f[2] === "apr" || do_.includes(f[2])))});
 });
+/* nas primeiras semanas do plano, as frases para falar também são as curtinhas */
+CURSO.slice(0, FACEIS).forEach((c, i) => { const f = TRILHA[i].frases; c.frases = [f[1], f[0], f[9], f[5], f[2], f[6], f[10]]; });
 
 /* cada palavra tem uma frase de exemplo: a própria ou uma das frases do nível */
 const EXEMPLOS = Object.fromEntries(`major|My major is electrical engineering.=Meu curso é engenharia elétrica.
@@ -56,6 +62,7 @@ luggage|My luggage is too heavy.=Minha bagagem está pesada demais.
 errand|I have to run an errand before lunch.=Tenho que resolver uma coisa na rua antes do almoço.
 no big deal|You're late, but it's no big deal.=Você se atrasou, mas não é nada demais.
 degree|She has a degree in computer science.=Ela tem diploma em ciência da computação.
+extension cord|I need an extension cord for the fan.=Preciso de uma extensão para o ventilador.
 outlet|Is there an outlet near the bed?=Tem uma tomada perto da cama?
 grocery store|I'll stop by the grocery store.=Vou passar no mercado.
 what's up|Hey, what's up?=Oi, e aí?

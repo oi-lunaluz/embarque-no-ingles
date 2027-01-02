@@ -303,8 +303,11 @@ html:has(#tela-palavras:not([hidden]) #jogo:not([hidden])) #menu{display:none!im
 .andando{animation:andar .7s cubic-bezier(.3,.8,.4,1)}.andando .bicho{animation:pulinho .23s 3}
 @keyframes andar{from{left:max(24px,var(--de))}}
 #aj-titulo{display:flex;align-items:center;gap:12px}#aj-titulo .rosto{width:52px;height:auto}@keyframes pulinho{50%{transform:translateY(-5px)}}
-.volta.com-cena{display:grid;grid-template-columns:minmax(0,1fr) 80px;gap:12px;align-items:end}
-.cena{align-self:end;justify-self:center}
+.volta.com-cena{display:grid;gap:14px}
+.cena .pers{display:flex;align-items:center;flex-direction:row-reverse;justify-content:flex-end;gap:14px}.cena .cara,.cena .bicho{flex:none}
+.cena .fala-balao{white-space:normal;text-align:left;padding:8px 14px;line-height:1.35;overflow-wrap:break-word}
+.cena .fala-balao::after{left:-6px;bottom:50%;margin:0 0 -5px;border-width:0 0 2px 2px}
+.zoeira{font-size:1.125rem;font-weight:600}
 .cena.certo .pers,.turma.certo .pers{animation:festa .42s ease-in-out 3 alternate}.turma.certo .pers:nth-child(2){animation-delay:.12s}.turma.certo .pers:nth-child(3){animation-delay:.24s}
 .cena.errado .pers{transform-origin:50% 100%;animation:mostra .5s ease-out,balanca 1.6s .5s ease-in-out 2}
 @keyframes festa{to{transform:translateY(-10px)}}@keyframes mostra{from{transform:translateY(40px);opacity:0}}@keyframes balanca{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}

@@ -105,6 +105,17 @@ async def main():
             await g.evaluate("responder(jogo.certa)" ) if await g.locator('#jogo-r').count() else await g.evaluate("(()=>{const j=jogo;j.certa=j.fila[j.i].en;responder(j.certa)})()"); await g.click('#jogo-ir')
         ck('subiu', await g.evaluate('nivelDe(eu)'), 2); ck('medalha do nível', 'Nível 1' in await g.inner_text('.medalhas-novas')); await foto(g, 'f11-nivel'); await g.click('[data-acao=parar-jogo] >> nth=0')
         await g.evaluate("por('aula:nivel:eu',{n:3,b:0})"); await g.click('#aprender-ir'); await foto(g, 'f12-tema'); await g.click('[data-acao=parar-jogo] >> nth=0'); await g.evaluate("por('aula:nivel:eu',{n:2,b:0})")
+        # conteúdo: 12 palavras por nível, nenhuma repetida, começo curtinho e toda palavra das frases com tradução
+        ck('níveis', await g.evaluate("[TRILHA.length===NOMES_NIVEL.length,TRILHA.every(x=>x.palavras.length===12)].join()"), 'true,true')
+        ck('repetidas', await g.evaluate("TRILHA.flatMap(x=>x.palavras.map(w=>limpo(w.en))).filter((w,i,l)=>l.indexOf(w)!==i)"), [])
+        ck('sem exemplo', await g.evaluate("TRILHA.flatMap(x=>x.palavras).filter(w=>!w.ex||!w.exPt).map(w=>w.en)"), [])
+        ck('exemplo sem a palavra', await g.evaluate("[...INICIO,...MAIS_DIA].map(lerBloco).flatMap(x=>x.palavras).filter(w=>!achaNaFrase(w.en,w.ex)).map(w=>w.en)"), [])
+        ck('começo curto', await g.evaluate("TRILHA.slice(0,FACEIS).flatMap(x=>x.palavras).filter(w=>w.ex.length>40).map(w=>w.en)"), [])
+        ck('sem tradução', await g.evaluate("[...new Set([...INICIO,...MAIS_DIA].map(lerBloco).flatMap(x=>x.frases).flatMap(f=>f[0].match(RE_PALAVRA)).filter(p=>!significado(p)))]"), [])
+        # a carinha fala uma frase inteira, e o "não sei" tem as dele
+        await g.click('#treino-escrever'); await g.click('[data-acao=nao-sei]'); ck('nem tentou', await g.evaluate("ZOEIRA.vazio.includes(document.querySelector('.cena .fala-balao').textContent)")); await foto(g, 'z1-vazio'); await g.click('#jogo-ir'); await g.evaluate("responder(jogo.certa)"); ck('obrigação', await g.evaluate("ZOEIRA.certo.includes(document.querySelector('.cena .fala-balao').textContent)")); await foto(g, 'z2-certo')
+        await g.set_viewport_size({'width': 320, 'height': 640})
+        ck('balões cabem', await g.evaluate("Object.values(ZOEIRA).flat().filter(f=>{document.querySelector('.cena .fala-balao').textContent=f;return document.documentElement.scrollWidth>320})"), []); await g.set_viewport_size({'width': 375, 'height': 740}); await g.click('[data-acao=parar-jogo] >> nth=0')
         # sem internet
         B.fora = True; await aba(g, 'palavras'); await g.fill('#np-en', 'river'); await g.fill('#np-pt', 'rio'); await g.press('#np-pt', 'Enter'); await g.wait_for_timeout(1200); ck('avisa sem conexão', 'Sem conexão' in await g.inner_text('#estado-texto')); await g.reload(); await g.wait_for_timeout(500); ck('abre sem internet', await g.is_visible('#conteudo')); B.fora = False; await g.evaluate("dispatchEvent(new Event('online'))"); await g.wait_for_timeout(1500); ck('mandou depois', any(v.get('en') == 'river' for v in B.it.values()))
         # dupla

@@ -31,6 +31,7 @@ function sortear(n, so) {
 /* tira a palavra da frase de exemplo dela */
 function comLacuna(w) {
   const t = daTrilha(w.en), ex = t?.ex || w.ex, m = achaNaFrase(w.en, ex);
+  if (nivelDe(eu) <= FACEIS && ex?.length > 42) return null;      // no começo, só frases curtas
   return m ? {...w, modo: "frase", frase: ex, frasePt: t?.exPt || w.pt, alvo: m[0], antes: ex.slice(0, m.index), depois: ex.slice(m.index + m[0].length)} : null;
 }
 /* mistura escolher, escrever e completar: sempre 10 perguntas, e a mesma palavra nunca volta do mesmo jeito */
