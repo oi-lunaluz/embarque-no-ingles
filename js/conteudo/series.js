@@ -3,31 +3,27 @@
    Da fala mais simples para a mais rápida. Cada fase abre com o nível do curso, mas ninguém fica de fora: dá para ver qualquer uma.
    ate = último nível da fase. Título: [id, nome, nome original, minutos por episódio, tipo, onde costuma passar no Brasil, por que ver, tema] */
 const FASES = [
-  {t: "Bem curtinhos", ate: 5, dica: "Áudio em inglês e legenda em português. Um episódio por vez já está ótimo.", l: [
-    ["peppa", "Peppa Pig", "", 5, "desenho", "Netflix, Prime Video e HBO Max", "Frases curtas e muito vocabulário de casa e família. O sotaque é britânico."],
-    ["bluey", "Bluey", "", 7, "desenho", "Disney+", "Conversa de família do dia a dia, e adulto também ri. O sotaque é australiano."],
-    ["ben-holly", "O Pequeno Reino de Ben e Holly", "Ben & Holly's Little Kingdom", 11, "desenho", "", "Dos criadores de Peppa Pig, com fadas, elfos e a mesma fala clara."]]},
-  {t: "Curtos e engraçados", ate: 10, dica: "Áudio em inglês e legenda em português. Repita em voz alta uma frase de cada episódio.", l: [
-    ["ursos", "Ursos sem Curso", "We Bare Bears", 11, "desenho", "HBO Max", "Três ursos tentando viver na cidade. Inglês atual, com celular, comida e amizade."],
-    ["snoopy", "O Show do Snoopy", "The Snoopy Show", 8, "desenho", "Apple TV", "Histórias bem curtas, com pouca fala e bem clara."],
-    ["esponja", "Bob Esponja", "SpongeBob SquarePants", 11, "desenho", "Netflix, Paramount+ e HBO Max", "Dá para entender muita coisa só pela cena, o que ajuda nas falas rápidas."]]},
-  {t: "Já dá para seguir a história", ate: 16, dica: "Comece com legenda em português e reveja uma cena com legenda em inglês.", l: [
-    ["hilda", "Hilda", "", 24, "desenho", "Netflix", "Criaturas mágicas e uma menina corajosa, com fala calma e bem pronunciada."],
-    ["steven", "Steven Universo", "Steven Universe", 11, "desenho", "HBO Max", "Episódios curtos sobre amizade e sentimentos, com casais de mulheres na história.", "lgbt"],
-    ["carmen", "Carmen Sandiego", "", 24, "desenho", "Netflix", "Uma ladra que rouba de ladrões. Cada episódio passa em um lugar do mundo, bom para quem quer viajar."],
-    ["phineas", "Phineas e Ferb", "Phineas and Ferb", 11, "desenho", "Disney+", "Toda história segue o mesmo caminho, então fica mais fácil acompanhar."]]},
-  {t: "Mistério, magia e mais conversa", ate: 24, dica: "Áudio e legenda em inglês. Pause quando quiser e anote 3 expressões.", l: [
-    ["gravity", "Gravity Falls", "", 23, "desenho", "Disney+", "Mistério, monstros e piada. Combina com quem gosta de Hotel Assombrado."],
-    ["coruja", "A Casa Coruja", "The Owl House", 22, "desenho", "Disney+", "Uma menina aprende magia em outro mundo e se apaixona por outra bruxinha.", "lgbt"],
-    ["aventura", "Hora de Aventura", "Adventure Time", 11, "desenho", "HBO Max", "Curtinho, mas cheio de gíria e palavra inventada."],
-    ["shera", "She-Ra e as Princesas do Poder", "She-Ra and the Princesses of Power", 24, "desenho", "Netflix", "Aventura com muita conversa sobre amizade, e um romance entre mulheres no centro.", "lgbt"],
-    ["heartstopper", "Heartstopper", "", 30, "serie", "Netflix", "Diálogos curtos e naturais de escola. O sotaque é britânico.", "lgbt"],
-    ["friends", "Friends", "", 22, "serie", "Netflix e HBO Max", "Conversa de apartamento e café, com expressões que se usam até hoje."]]},
-  {t: "Fala rápida, piada de adulto", ate: 99, dica: "Legenda em inglês, e uma cena de 5 minutos sem legenda.", l: [
+  {t: "Para começar", ate: 5, dica: "Áudio em inglês e legenda em português. Um episódio por vez já está ótimo.", l: [
+    ["steven", "Steven Universo", "Steven Universe", 11, "desenho", "HBO Max", "Curtinho, com fala clara, sentimento de sobra e muito casal de mulheres. Chore à vontade.", "lgbt"],
+    ["guardioes", "Guardiões da Mansão do Terror", "Dead End: Paranormal Park", 26, "desenho", "Netflix", "Um garoto trans e gay, uma amiga bi e um cachorro que fala caçam demônios em um parque assombrado. É a cara de quem gosta de Hotel Assombrado.", "lgbt"],
+    ["aventura", "Hora de Aventura", "Adventure Time", 11, "desenho", "HBO Max", "Episódios de 11 minutos, bem malucos. É onde nascem a Jujuba e a Marceline."]]},
+  {t: "Pegando o ritmo", ate: 10, dica: "Áudio em inglês e legenda em português. Repita em voz alta uma frase de cada episódio.", l: [
+    ["shera", "She-Ra e as Princesas do Poder", "She-Ra and the Princesses of Power", 24, "desenho", "Netflix, se ainda estiver lá", "Adora e Felina: inimigas, ex-melhores amigas e um dos romances mais sofridos dos desenhos.", "lgbt"],
+    ["kipo", "Kipo e os Animonstros", "Kipo and the Age of Wonderbeasts", 24, "desenho", "Netflix", "Fim do mundo colorido, com bichos gigantes, música boa e um dos protagonistas gay."],
+    ["carol", "Carol e o Fim do Mundo", "Carol & the End of the World", 30, "desenho", "Netflix", "Desenho adulto com fala calma e devagar, sobre uma mulher que só quer uma rotina enquanto o mundo acaba."]]},
+  {t: "Já dá para rir sem legenda em português", ate: 16, dica: "Comece com legenda em português e reveja uma cena com legenda em inglês.", l: [
     ["hotel", "Hotel Assombrado", "Haunted Hotel", 25, "desenho", "Netflix", "Fantasmas, família e piada rápida. Rever em inglês algo que você já conhece ajuda muito."],
-    ["burgers", "Bob's Burgers", "", 22, "desenho", "Disney+", "Família falando ao mesmo tempo: ótimo treino para conversa de verdade."],
-    ["simpsons", "Os Simpsons", "The Simpsons", 22, "desenho", "Disney+", "Vocabulário de tudo um pouco: trabalho, escola, cidade e notícia."],
-    ["arcane", "Arcane", "", 41, "desenho", "Netflix", "Episódios longos e história pesada, para quando o ouvido estiver afiado."],
-    ["modern", "Modern Family", "", 22, "serie", "Disney+", "Três famílias, sotaques diferentes e fala bem natural."]]}
+    ["fionna", "Hora de Aventura com Fionna e Cake", "Adventure Time: Fionna and Cake", 24, "desenho", "HBO Max", "O lado adulto de Hora de Aventura: boleto, crise e romance entre garotos.", "lgbt"],
+    ["desencanto", "(Des)encanto", "Disenchantment", 28, "desenho", "Netflix", "Do criador dos Simpsons: uma princesa bissexual que prefere beber a casar."],
+    ["heartstopper", "Heartstopper", "", 30, "serie", "Netflix", "Diálogos curtos e naturais de escola. O sotaque é britânico.", "lgbt"]]},
+  {t: "Mais adulto, mais conversa", ate: 24, dica: "Áudio e legenda em inglês. Pause quando quiser e anote 3 expressões.", l: [
+    ["arlequina", "Arlequina", "Harley Quinn", 23, "desenho", "HBO Max", "Arlequina larga o Coringa e se apaixona pela Hera Venenosa. Para adultos: muito palavrão e sangue.", "lgbt"],
+    ["arcane", "Arcane", "", 41, "desenho", "Netflix", "Lindo e pesado. Duas irmãs em lados opostos, e o romance da Vi com a Caitlyn."],
+    ["bojack", "BoJack Horseman", "", 25, "desenho", "Netflix", "Humor triste sobre fama, para adultos. Trata de depressão e vício."],
+    ["friends", "Friends", "", 22, "serie", "Netflix e HBO Max", "Conversa de apartamento e café, com expressões que se usam até hoje."]]},
+  {t: "Fala rápida e sem dó", ate: 99, dica: "Legenda em inglês, e uma cena de 5 minutos sem legenda.", l: [
+    ["hazbin", "Hazbin Hotel", "", 25, "desenho", "Prime Video", "Outro hotel, agora no inferno: a princesa e a namorada tentam salvar pecadores, cantando. Para adultos.", "lgbt"],
+    ["helluva", "Helluva Boss", "", 20, "desenho", "Prime Video e YouTube", "Do mesmo universo de Hazbin Hotel, com mais romance gay, gíria e palavrão. Para adultos.", "lgbt"],
+    ["invencivel", "Invencível", "Invincible", 45, "desenho", "Prime Video", "Super-heróis para adultos, com episódios longos e bem violentos."]]}
 ];
 const CATALOGO = FASES.flatMap((f, n) => f.l.map(([id, t, en, m, tipo, onde, por_, tema]) => ({id, t, en, m, tipo, onde, pq: por_, tema, f: n})));
