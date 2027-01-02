@@ -76,13 +76,13 @@ function desenharConta() {
 }
 $("aj-perfil").addEventListener("submit", async e => {
   e.preventDefault(); const n = $("aj-nome").value.trim(), m = parseInt($("aj-meta").value, 10); $("aj-erro").textContent = ""; if (!n) { $("aj-erro").textContent = "O nome não pode ficar vazio."; $("aj-nome").focus(); return; }
-  document.activeElement?.blur(); por(`aula:meu:${eu}`, {serie: $("aj-serie").value.trim(), meta: m > 0 ? Math.min(m, 200) : 12}); await mudarPerfil({nome: n, cor: marcada("aj-cor-op")}, "Salvo ✓");
+  document.activeElement?.blur(); por(`aula:meu:${eu}`, {meta: m > 0 ? Math.min(m, 200) : 12}); await mudarPerfil({nome: n, cor: marcada("aj-cor-op")}, "Salvo ✓");
 });
 async function mudarPerfil(x, ok) {
   const {error} = await sb.from("pessoas").update(x).eq("id", perfil.eu.id); if (error) return avisar("Não deu para salvar. Confira a internet.");
   Object.assign(perfil.eu, x); gravar(CHAVE_PERFIL, perfil); desenhar(); avisar(ok);
 }
-$("aj-lgbt").onchange = e => mudarPerfil({temas: e.target.checked ? [...new Set([...perfil.eu.temas, "lgbt"])] : perfil.eu.temas.filter(t => t !== "lgbt")}, "Vídeos atualizados ✓");
+$("aj-lgbt").onchange = e => mudarPerfil({temas: e.target.checked ? [...new Set([...perfil.eu.temas, "lgbt"])] : perfil.eu.temas.filter(t => t !== "lgbt")}, "Atualizado ✓");
 $("aj-casal").onchange = e => { por("aula:estilo", {casal: e.target.checked}); avisar("Temas das cartas atualizados ✓"); };
 
 /* mostra o link para copiar ou compartilhar */

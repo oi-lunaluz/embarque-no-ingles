@@ -59,7 +59,10 @@ async def main():
             g.on('pageerror', lambda e: ck('erro na página', str(e), '')); await g.clock.set_fixed_time(datetime.datetime(2027, 1, 5, 16, tzinfo=datetime.timezone.utc)); await g.route('**/vendor/supabase.js', lambda r: r.fulfill(body=MOCK, content_type='text/javascript')); await g.route('https://**', lambda r: r.abort()); B.pag.append(g); return g
         async def foto(g, n):
             if os.environ.get('FOTOS'): await g.evaluate("document.getElementById('aviso').hidden=true;document.querySelector('.menu').style.position='static'"); await g.screenshot(path=f"{os.environ['FOTOS']}/{n}.png", full_page=True); await g.evaluate("document.querySelector('.menu').style.position=''")
-        aviso = lambda g: g.inner_text('#aviso-texto'); aba = lambda g, t: g.click(f'#menu a[href="#{t}"]')
+        aviso = lambda g: g.inner_text('#aviso-texto')
+        async def aba(g, t):
+            if await g.locator(f'#menu a[href="#{t}"]').count(): return await g.click(f'#menu a[href="#{t}"]')
+            await g.click('#abrir-mais'); await g.click(f'#mais a[href="#{t}"]')
         # conta nova por convite
         g = await nova(); B.conv['ABCDEFGH2345'] = {'n': 1, 't': 'conta', 'de': None}; await g.goto(U); ck('pede para entrar', await g.inner_text('#en-titulo'), 'Entrar no curso'); await foto(g, 'c1-entrar')
         await g.fill('#en-email', 'x@x.com'); await g.fill('#en-senha', 'errada00'); await g.click('#en-botao'); await g.wait_for_function("document.getElementById('en-erro').textContent"); ck('senha errada', await g.inner_text('#en-erro'), 'O e-mail ou a senha não conferem.')
@@ -68,14 +71,14 @@ async def main():
         await g.fill('#en-repete', 'frase boa 1'); await g.click('#en-botao'); await g.wait_for_selector('#hoje-titulo'); ck('entrou', await g.inner_text('#hoje-titulo'), 'Oi, Ana!'); ck('convite gasto', B.conv, {})
         # sozinha
         await foto(g, 's1-hoje'); ck('sem linha da dupla', await g.locator('.par').count(), 0); await g.click('[id^=rfiz-]'); ck('marcou', await aviso(g), '1 h de inglês ✓')
-        for t in ('plano', 'palavras', 'videos', 'cartas', 'ideias'): await aba(g, t); await foto(g, 's-' + t); ck(f'{t}: só ela', await g.locator(f'#tela-{t} .par').count(), 0); ck(f'{t}: cabe', await g.evaluate('document.documentElement.scrollWidth'), 375)
+        for t in ('plano', 'palavras', 'series', 'videos', 'cartas', 'ideias'): await aba(g, t); await foto(g, 's-' + t); ck(f'{t}: só ela', await g.locator(f'#tela-{t} .par').count(), 0); ck(f'{t}: cabe', await g.evaluate('document.documentElement.scrollWidth'), 375)
         ck('sem tema LGBT', 'sáfic' in await g.evaluate("(filtroVideo='todos',abrirTela('videos'),document.getElementById('videos').innerText)"), False)
         await aba(g, 'palavras'); await g.click('#aprender-ir'); await g.wait_for_selector('.exemplo .pl')
         for _ in range(6): await g.click('#nova-vista')
         await g.click('[data-acao=parar-jogo] >> nth=0'); ck('aprendeu 6', await g.inner_text('.aprender-topo b'), '6 de 12')
         await g.click('#treino-escrever'); ck('com ajuda', await g.locator('#casas').count(), 1); await g.fill('#jogo-r', await g.evaluate('jogo.certa')); await g.press('#jogo-r', 'Enter'); ck('acertou', 'Isso' in await g.inner_text('.volta')); await g.click('[data-acao=parar-jogo]')
         await g.click('#treino-come'); await g.wait_for_timeout(300); await foto(g, 's-come'); await g.click('[data-acao=parar-jogo]'); await g.click('#treino-caca'); await foto(g, 's-caca'); await g.click('[data-acao=parar-jogo]')
-        await g.click('#menu a[href="#cartas"]'); await g.fill('#carta', 'Hello, my name is Ana.'); await g.click('#salvar-carta'); ck('carta', await aviso(g), 'Carta guardada ✓'); await g.wait_for_timeout(1300)
+        await aba(g, 'cartas'); await g.fill('#carta', 'Hello, my name is Ana.'); await g.click('#salvar-carta'); ck('carta', await aviso(g), 'Carta guardada ✓'); await g.wait_for_timeout(1300)
         ana = B.p['ana@x.com']; ck('salvou no dono certo', (ana['id'], 'carta-s01') in B.it and (ana['id'], 's01d2') in B.it); ck('nada no grupo', [k for k in B.it if k[0] == ana['grupo']], [])
         await g.reload(); await g.wait_for_selector('#carta'); await g.wait_for_timeout(300); ck('recarregou', await g.input_value('#carta'), 'Hello, my name is Ana.')
         # falar, personagens e medalhas (com um reconhecimento de voz de mentira: devolve o que estiver em self.dito)
@@ -116,6 +119,14 @@ async def main():
         await g.click('#treino-escrever'); await g.click('[data-acao=nao-sei]'); ck('nem tentou', await g.evaluate("ZOEIRA.vazio.includes(document.querySelector('.cena .fala-balao').textContent)")); await foto(g, 'z1-vazio'); await g.click('#jogo-ir'); await g.evaluate("responder(jogo.certa)"); ck('obrigação', await g.evaluate("ZOEIRA.certo.includes(document.querySelector('.cena .fala-balao').textContent)")); await foto(g, 'z2-certo')
         await g.set_viewport_size({'width': 320, 'height': 640})
         ck('balões cabem', await g.evaluate("Object.values(ZOEIRA).flat().filter(f=>{document.querySelector('.cena .fala-balao').textContent=f;return document.documentElement.scrollWidth>320})"), []); await g.set_viewport_size({'width': 375, 'height': 740}); await g.click('[data-acao=parar-jogo] >> nth=0')
+        # séries: começar, avançar, terminar e receber a próxima; adicionar a própria; o botão Mais
+        await aba(g, 'series'); ck('indica a primeira', await g.inner_text('#series-indica h2'), 'Peppa Pig'); await foto(g, 'q1-series'); ck('esconde tema LGBT', await g.locator('#s-ver-steven').count(), 0)
+        await g.click('#indica-ver'); ck('vendo', 'Temporada 1, episódio 1' in await g.inner_text('#vendo-peppa')); await g.click('#mais-ep-peppa'); ck('avançou', 'episódio 2' in await g.inner_text('#vendo-peppa')); ck('próxima', await g.inner_text('#series-indica h2'), 'Bluey')
+        await g.click('#nova-serie'); await g.fill('#f-serie', 'haunted hotel'); await g.fill('#f-te', '2'); await g.fill('#f-ep', '3'); await g.click('#formulario .bt-cheio'); ck('reconhece a do catálogo', 'Temporada 2, episódio 3' in await g.inner_text('#vendo-hotel'))
+        await g.click('#nova-serie'); await g.fill('#f-serie', 'Minha <b>série</b>'); await g.click('#formulario .bt-cheio'); ck('série própria', await g.locator('.serie-vendo').count(), 3); await foto(g, 'q2-vendo'); ck('séries: cabe', await g.evaluate('document.documentElement.scrollWidth'), 375)
+        await g.click('#fim-serie-peppa'); ck('terminou', await aviso(g), 'Próxima indicação: Bluey'); await g.click('#s-ja-bluey'); await g.click('#indica-vi'); ck('subiu de fase', await g.inner_text('#series-indica h2'), 'Ursos sem Curso')
+        await g.click('#abrir-mais'); await g.wait_for_timeout(200); await g.screenshot(path=(os.environ.get('FOTOS') or '/tmp') + '/q3-mais.png'); await g.click('#mais a[href="#plano"]'); ck('mais fecha', [await g.evaluate("document.getElementById('mais').open"), await g.get_attribute('#abrir-mais', 'aria-current')], [False, 'page'])
+        await g.evaluate("abertos.add(dataAula(0,4)),desenhar()"); ck('plano mostra a série', 'Hotel Assombrado' in await g.inner_text('#plano-dias') or 'Minha' in await g.inner_text('#plano-dias'))
         # sem internet
         B.fora = True; await aba(g, 'palavras'); await g.fill('#np-en', 'river'); await g.fill('#np-pt', 'rio'); await g.press('#np-pt', 'Enter'); await g.wait_for_timeout(1200); ck('avisa sem conexão', 'Sem conexão' in await g.inner_text('#estado-texto')); await g.reload(); await g.wait_for_timeout(500); ck('abre sem internet', await g.is_visible('#conteudo')); B.fora = False; await g.evaluate("dispatchEvent(new Event('online'))"); await g.wait_for_timeout(1500); ck('mandou depois', any(v.get('en') == 'river' for v in B.it.values()))
         # dupla

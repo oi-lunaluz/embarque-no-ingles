@@ -23,7 +23,7 @@ const semanaDeHoje = () => { const a = aulaDoDia(hoje()); return a ? a.s : hoje(
 const chaveAula = (s, d, p) => `aula:s${dois(s + 1)}d${d + 1}:${p}`, chaveCarta = (s, p) => `aula:carta-s${dois(s + 1)}:${p}`;
 const chaveDia = (data, p) => { const a = aulaDoDia(data); return a ? chaveAula(a.s, a.d, p) : `aula:dia-${data}:${p}`; };
 const registro = (data, p) => itens[chaveDia(data, p)] || {};
-const meuJeito = p => ({serie: "", meta: 12, ...itens[`aula:meu:${p}`]});
+const meuJeito = p => ({meta: 12, ...itens[`aula:meu:${p}`]});
 const linkVideo = id => "https://www.youtube.com/watch?v=" + id;
 const linkSeguro = u => /^https?:\/\/[^\s"'<>]+$/i.test(u || "") ? u : "";
 

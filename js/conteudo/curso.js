@@ -39,7 +39,6 @@ const CURSO = [
    ter: ["kTf0V4HyFtM", "Contar o que fez no fim de semana", 5], frases: [["What did you do last weekend?", "O que você fez no fim de semana?"], ["I stayed home and studied.", "Fiquei em casa e estudei."], ["I want to study abroad.", "Eu quero estudar fora."], ["We are saving money for our trip.", "Estamos juntando dinheiro para a nossa viagem."]],
    carta: ["Write to us, one year from now.", "Escreva para nós duas daqui a um ano.", "Dear us, one year ago… Now we… I am proud because…"]}
 ];
-const SERIES = ["Heartstopper", "One Day at a Time", "Modern Family", "The Owl House", "Friends"];
 const FASES_SERIE = [["Áudio em inglês e legenda em português.", "Anote 5 palavras que apareceram mais de uma vez."], ["Áudio e legenda em inglês.", "Pause em 3 frases e repita em voz alta, imitando o jeito de falar."], ["Veja uma cena de 5 minutos sem legenda e depois com legenda em inglês.", "Conte em inglês, em voz alta, o que aconteceu na cena."]];
 
 

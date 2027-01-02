@@ -1,17 +1,18 @@
 "use strict";
 /* ---------- navegação e desenho ---------- */
-const TELAS = ["hoje", "plano", "palavras", "videos", "cartas", "ideias", "ajustes"];
+const TELAS = ["hoje", "plano", "palavras", "videos", "series", "cartas", "ideias", "ajustes"];
 let tela = "hoje";
 function mostrar(t) {
   tela = TELAS.includes(t) ? t : "hoje"; TELAS.forEach(x => $("tela-" + x).hidden = x !== tela);
-  document.querySelectorAll(".menu a").forEach(a => a.hash === "#" + tela ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  const links = [...document.querySelectorAll(".menu a,#mais a")], marca = (x, sim) => sim ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current");
+  links.forEach(a => marca(a, a.hash === "#" + tela)); marca($("abrir-mais"), !!document.querySelector("#mais a[aria-current]"));
   if (tela === "ajustes" && sessao) verColegas();
 }
 function irPara(t) { mostrar(t); scrollTo(0, 0); try { history.pushState(null, "", "#" + t); } catch {} }
 const abrirTela = t => { irPara(t); desenhar(); };
-$("menu").addEventListener("click", e => { const a = e.target.closest("a"); if (a) { e.preventDefault(); if (jogo) parar(); abrirTela(a.hash.slice(1)); } });
+for (const id of ["menu", "mais"]) $(id).addEventListener("click", e => { const a = e.target.closest("a"); if (a) { e.preventDefault(); $("mais").close(); if (jogo) parar(); abrirTela(a.hash.slice(1)); } else if (e.target === $("mais")) $("mais").close(); });
 for (const ev of ["popstate", "hashchange"]) addEventListener(ev, () => { if (/^#(convite|senha|dupla)-/.test(location.hash)) return location.reload(); mostrar(location.hash.slice(1)); desenhar(); });
-const DESENHO = {hoje: () => desenharHoje(), plano: () => desenharPlano(), palavras: () => desenharVocab(), videos: () => desenharVideos(), cartas: () => desenharCartas(), ideias: () => desenharIdeias(), ajustes: () => desenharJeito()};
+const DESENHO = {hoje: () => desenharHoje(), plano: () => desenharPlano(), palavras: () => desenharVocab(), videos: () => desenharVideos(), series: () => desenharSeries(), cartas: () => desenharCartas(), ideias: () => desenharIdeias(), ajustes: () => desenharJeito()};
 function desenhar() {
   desenharEstado(); if (!perfil) return;
   const ativo = document.activeElement, foco = ativo?.id, cursor = ativo?.tagName === "TEXTAREA" ? ativo.selectionStart : null;
@@ -40,7 +41,7 @@ const ACOES = {
   "guardar-video": id => { const l = VIDEOS.find(v => v.id === id).pal.filter(w => !minhaPalavra(w.en)); porVarios(l.map(w => [`aula:palavra-${novoId()}:${eu}`, dadosPalavra(w)])); avisar(l.length === 1 ? "Palavra guardada ✓" : `${l.length} palavras guardadas ✓`); },
   "abrir-envelope": s => { por(`aula:abri-s${dois(+s + 1)}:${eu}`, {ok: true}); confete(); }, "folhear": n => { pagina += +n; desenharLivro(); }, "editar-livro": formLivro, "imprimir-livro": imprimirLivro,
   "sortear-ideia": () => { const n = ideias().length; let x; do x = Math.floor(Math.random() * n); while (n > 1 && x === sorteada); sorteada = x; desenhar(); }, "nova-ideia": () => formIdeia(), "editar-ideia": formIdeia, "excluir-ideia": id => excluir("aula", id, "Ideia excluída."),
-  ...ACOES_CONTA, "fechar": () => $("janela").close()
+  ...ACOES_CONTA, ...ACOES_SERIE, "abrir-mais": () => $("mais").showModal(), "fechar-mais": () => $("mais").close(), "fechar": () => $("janela").close()
 };
 document.addEventListener("click", e => { const b = e.target.closest("[data-acao]"); if (b) ACOES[b.dataset.acao](b.dataset.id); });
 

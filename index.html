@@ -22,12 +22,17 @@
 
 <nav class="menu" id="menu" aria-label="Áreas do curso" hidden>
   <a href="#hoje"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4"/></svg>Hoje</a>
-  <a href="#plano"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 10h8M8 14h5"/></svg>Plano</a>
   <a href="#palavras"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 4h11a1 1 0 0 1 1 1v11M5 8h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM7.500 16.500 10 11l2.500 5.500M8.300 15h3.400"/></svg>Palavras</a>
-  <a href="#videos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16v12H4zM10.500 9.500v5l4-2.500z"/></svg>Vídeos</a>
-  <a href="#cartas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>Cartas</a>
-  <a href="#ideias"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg>Ideias</a>
+  <a href="#series"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16v11H4zM8.500 3.500 12 8l3.500-4.500M16.500 11.500h.01M16.500 15h.01M7 11h6v5H7z"/></svg>Séries</a>
+  <button type="button" id="abrir-mais" data-acao="abrir-mais" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Mais</button>
 </nav>
+<dialog id="mais" aria-labelledby="mais-titulo"><div class="mais-topo"><h2 id="mais-titulo">Mais</h2><button type="button" class="bt-texto" data-acao="fechar-mais">Fechar</button></div><div class="mais-grade">
+  <a href="#plano"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 10h8M8 14h5"/></svg><b>Curso</b><span>Aulas da semana e placar</span></a>
+  <a href="#videos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16v12H4zM10.500 9.500v5l4-2.500z"/></svg><b>Vídeos</b><span>Vlogs e conversas curtas</span></a>
+  <a href="#cartas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><b>Cartas</b><span>Uma por semana, e o livro</span></a>
+  <a href="#ideias"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><b>Ideias</b><span>Jeitos de estudar</span></a>
+  <a href="#ajustes" class="toda"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4.500 20a7.500 7.500 0 0 1 15 0"/></svg><b>Perfil e medalhas</b><span>Sua coleção, seu nome e os ajustes</span></a>
+</div></dialog>
 
 <form class="entrada" id="entrada" hidden novalidate>
   <h1 id="en-titulo"></h1>
@@ -97,12 +102,25 @@
 
 <section id="tela-videos" class="ing" hidden><div class="largura estreita">
   <h1>Para assistir</h1>
-  <p class="suave">Vlogs em inglês devagar, conversas do dia a dia e séries.</p>
+  <p class="suave">Vlogs em inglês devagar e conversas do dia a dia.</p>
   <h2 class="sub">Sugestão de hoje</h2><div id="video-hoje"></div>
   <h2 class="sub">Todos os vídeos</h2>
   <div class="filtros" id="video-filtros" role="group" aria-label="Filtrar vídeos"></div>
   <div id="videos"></div>
   <button class="bt bt-leve" data-acao="novo-video" id="novo-video" style="margin-top:14px">Adicionar um vídeo</button>
+</div></section>
+
+<section id="tela-series" class="ing" hidden><div class="largura estreita">
+  <h1>Séries e desenhos</h1>
+  <p class="suave">Comece pelos curtinhos e vá subindo junto com o seu inglês.</p>
+  <h2 class="sub">Estou vendo</h2><div id="series-vendo"></div>
+  <button class="bt bt-leve" data-acao="nova-serie" id="nova-serie" style="margin-top:12px">Adicionar outra série</button>
+  <h2 class="sub">Indicação para você</h2><div id="series-indica"></div>
+  <h2 class="sub">A lista toda</h2>
+  <div class="filtros" id="serie-filtros" role="group" aria-label="Filtrar"></div>
+  <div class="cartao series-fases" id="series-fases"></div>
+  <p class="suave peq" style="margin-top:10px">Os streamings mudam o catálogo. Se não achar, toque em “Onde passa”.</p>
+  <div id="series-minhas"></div>
 </div></section>
 
 <section id="tela-cartas" class="ing" hidden><div class="largura cartas-grade">
@@ -142,12 +160,11 @@
   <form class="cartao nova-palavra" id="aj-perfil" novalidate>
     <label class="rotulo toda">Meu nome<input class="campo" id="aj-nome" maxlength="24" autocomplete="given-name"></label>
     <div class="toda" id="aj-cor"></div>
-    <label class="rotulo">Minha série<input class="campo" id="aj-serie" maxlength="60" autocomplete="off" placeholder="Ex.: Friends"></label>
-    <label class="rotulo">Palavras novas por semana<input class="campo num" id="aj-meta" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+    <label class="rotulo toda">Palavras novas por semana<input class="campo num" id="aj-meta" inputmode="numeric" maxlength="3" autocomplete="off"></label>
     <p class="erro toda" id="aj-erro" role="alert"></p>
     <button class="bt bt-cheio toda">Salvar</button>
   </form>
-  <label class="cartao liga" style="margin-top:10px"><input type="checkbox" class="marca-meta eu" id="aj-lgbt"><span><b>Vídeos com tema LGBT</b><span class="suave peq">Só muda para você.</span></span></label>
+  <label class="cartao liga" style="margin-top:10px"><input type="checkbox" class="marca-meta eu" id="aj-lgbt"><span><b>Vídeos e séries com tema LGBT</b><span class="suave peq">Só muda para você.</span></span></label>
   <h2 class="sub">Minha dupla</h2>
   <div class="cartao" id="aj-parceria"></div>
   <div id="aj-dupla" hidden>
@@ -178,6 +195,7 @@
 <script src="/js/conteudo/trilha.js"></script>
 <script src="/js/conteudo/fotos.js"></script>
 <script src="/js/conteudo/videos.js"></script>
+<script src="/js/conteudo/series.js"></script>
 <script src="/js/conteudo/dicionario.js"></script>
 <script src="/js/conteudo/zoeira.js"></script>
 <script src="/js/bichos.js"></script>
@@ -187,6 +205,7 @@
 <script src="/js/telas/plano.js"></script>
 <script src="/js/telas/videos.js"></script>
 <script src="/js/telas/palavras.js"></script>
+<script src="/js/telas/series.js"></script>
 <script src="/js/jogos/caca.js"></script>
 <script src="/js/jogos/come.js"></script>
 <script src="/js/jogos/escrita.js"></script>

@@ -1,6 +1,6 @@
 # Embarque no inglês
 
-Curso de inglês com plano de 12 semanas, níveis, palavras, jogos, vídeos e cartas. Cada pessoa tem a própria conta e pode estudar sozinha ou em dupla.
+Curso de inglês com plano de 12 semanas, níveis, palavras, jogos, séries, vídeos e cartas. Cada pessoa tem a própria conta e pode estudar sozinha ou em dupla.
 
 HTML, CSS e JavaScript puros, sem etapa de build. Banco e login no Supabase, site no Vercel (cada push na `main` publica).
 
@@ -8,7 +8,7 @@ HTML, CSS e JavaScript puros, sem etapa de build. Banco e login no Supabase, sit
 | --- | --- |
 | `index.html` | todas as telas |
 | `css/` | `base.css` (geral) e `curso.css` (telas do curso) |
-| `js/conteudo/` | plano, palavras de cada nível, vídeos, fotos, ideias e dicionário |
+| `js/conteudo/` | plano, palavras de cada nível, séries, vídeos, fotos, ideias e dicionário |
 | `js/telas/` | uma tela por arquivo |
 | `js/jogos/` | exercícios, escrita com ajuda, caça-palavras e come-letras |
 | `js/base.js` | utilidades, perfil e dados guardados no aparelho |
